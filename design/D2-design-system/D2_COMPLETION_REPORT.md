@@ -46,18 +46,18 @@ Organized specifically to maximize the Figma Starter plan's 3-page allowance:
 
 All 12 required D2 architectural specifications have been created under `design/D2-design-system/`:
 
-1. [`DESIGN_SYSTEM_OVERVIEW.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/DESIGN_SYSTEM_OVERVIEW.md) — System philosophy, gaming learning identity, and 3D visual strategy.
-2. [`COLOR_TOKENS.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/COLOR_TOKENS.md) — Complete light/dark semantic tokens, contrast ratios, and pastel keycap palette.
-3. [`TYPOGRAPHY.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/TYPOGRAPHY.md) — Inter UI scale, JetBrains Mono tabular monospace, line heights, and dyslexia support.
-4. [`SPACING_AND_LAYOUT.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/SPACING_AND_LAYOUT.md) — 4px grid tokens, 1100px canvas constraints, corner radii, and shadow elevations.
-5. [`COMPONENT_INVENTORY.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/COMPONENT_INVENTORY.md) — Catalog of all 32 core and specialized components with shadcn/ui mapping.
-6. [`COMPONENT_STATES.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/COMPONENT_STATES.md) — Interaction matrix (Default, Hover, Active, Focused, Disabled, Loading) and transition curves.
-7. [`GAMIFICATION_COMPONENTS.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/GAMIFICATION_COMPONENTS.md) — XP bars, Level badges, Streak shields, Trophies, Missions, and Arcade HUDs.
-8. [`TYPING_COMPONENTS.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/TYPING_COMPONENTS.md) — Virtual pastel mechanical keyboard, realistic hand posture, caret physics, and text streams.
-9. [`FIGMA_STRUCTURE.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/FIGMA_STRUCTURE.md) — Enterprise Figma page layout, variable collections, and naming conventions.
-10. [`ACCESSIBILITY_GUIDELINES.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/ACCESSIBILITY_GUIDELINES.md) — WCAG 2.2 AA conformance, 2px focus rings, screen reader ARIA, and color-blind safety.
-11. [`DESIGN_DECISIONS.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/DESIGN_DECISIONS.md) — Log of design choices, optical contrast trade-offs, and technical compatibility.
-12. [`D2_COMPLETION_REPORT.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D2-design-system/D2_COMPLETION_REPORT.md) — Master D2 delivery audit (this document).
+1. [`DESIGN_SYSTEM_OVERVIEW.md`](DESIGN_SYSTEM_OVERVIEW.md) — System philosophy, gaming learning identity, and 3D visual strategy.
+2. [`COLOR_TOKENS.md`](COLOR_TOKENS.md) — Complete light/dark semantic tokens, contrast ratios, and pastel keycap palette.
+3. [`TYPOGRAPHY.md`](TYPOGRAPHY.md) — Inter UI scale, JetBrains Mono tabular monospace, line heights, and dyslexia support.
+4. [`SPACING_AND_LAYOUT.md`](SPACING_AND_LAYOUT.md) — 4px grid tokens, 1100px canvas constraints, corner radii, and shadow elevations.
+5. [`COMPONENT_INVENTORY.md`](COMPONENT_INVENTORY.md) — Catalog of all 32 core and specialized components with shadcn/ui mapping.
+6. [`COMPONENT_STATES.md`](COMPONENT_STATES.md) — Interaction matrix (Default, Hover, Active, Focused, Disabled, Loading) and transition curves.
+7. [`GAMIFICATION_COMPONENTS.md`](GAMIFICATION_COMPONENTS.md) — XP bars, Level badges, Streak shields, Trophies, Missions, and Arcade HUDs.
+8. [`TYPING_COMPONENTS.md`](TYPING_COMPONENTS.md) — Virtual pastel mechanical keyboard, realistic hand posture, caret physics, and text streams.
+9. [`FIGMA_STRUCTURE.md`](FIGMA_STRUCTURE.md) — Enterprise Figma page layout, variable collections, and naming conventions.
+10. [`ACCESSIBILITY_GUIDELINES.md`](ACCESSIBILITY_GUIDELINES.md) — WCAG 2.2 AA conformance, 2px focus rings, screen reader ARIA, and color-blind safety.
+11. [`DESIGN_DECISIONS.md`](DESIGN_DECISIONS.md) — Log of design choices, optical contrast trade-offs, and technical compatibility.
+12. [`D2_COMPLETION_REPORT.md`](D2_COMPLETION_REPORT.md) — Master D2 delivery audit (this document).
 
 ---
 
@@ -115,7 +115,7 @@ Both themes share identical semantic variable names in Figma and Tailwind CSS:
    - *Asset 1:* 3D Pastel Mechanical Gaming Keyboard model (65% form factor, DSA keycaps).
    - *Asset 2:* 3D Realistic Human Hand Rig (anatomical neutral wrist posture, C-curve finger reaches).
    - *Asset 3:* Metallic Achievement Trophies (Bronze, Silver, Gold, Platinum, Diamond, Hologram Amethyst).
-   - *Status:* Vector SVG components in Figma and React act as 1:1 functional drop-in fallbacks until 3D GLTF/WebGL assets are rendered.
+   - *Status:* Vector SVG components in Figma/specs act as functional specifications; for Learning Mode (`SCR-301`–`SCR-304`), **`PO-253-02` (`2026-11-30`)** selects **Option A (React + semantic SVG)** as the preferred design/planning direction rather than Meshy AI / Blender WebGL/GLTF runtime assets.
 3. **Figma Tool Limit:** The authenticated Figma account operates on the **Starter Plan** (limit: 3 pages per file, tool call rate limit reached). The design system was architected to fit into 3 pages without sacrificing fidelity.
 
 ---

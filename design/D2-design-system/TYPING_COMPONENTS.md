@@ -22,7 +22,7 @@ The on-screen virtual keyboard is engineered to deliver immediate ergonomic guid
 
 ### 1.1 Hardware Specifications & Standards
 - **Layout Standard:** **65% ANSI Standard (US QWERTY)**. Features single-row horizontal Enter (2.25u) and wide left Shift (2.25u), as opposed to European ISO layouts.
-- **Keycap Profile:** **DSA Uniform Profile**. DSA features uniform height across all rows with a spherical dish top. Unlike row-sculpted profiles (OEM or Cherry), DSA's uniform height ensures predictable, flat 2D on-screen scaling and consistent 3D mesh rendering.
+- **Keycap Profile:** **DSA Uniform Profile**. DSA features uniform height across all rows with a spherical dish top. Unlike row-sculpted profiles (OEM or Cherry), DSA's uniform height ensures predictable, flat 2D on-screen scaling (and clean SVG coordinate rendering under `PO-253-02` Option A planning direction).
 - **Keycap Material:** **PBT (Polybutylene Terephthalate)**. Modeled with a textured matte finish that avoids oil shine.
 - **Standard Alpha Keycaps:** 44 × 42px with 6px corner radius (`rounded-md`).
 - **Horizontal & Vertical Key Spacing:** Strict 6px gap between keycaps.
@@ -64,9 +64,10 @@ Unlike crude cartoon gloves or distorted stick figures, Typing Trainer employs *
 +-----------------------------------------------------------------------------+
 ```
 
-### 2.1 Ergonomic Visual Rules
-- **No Joint Distortion:** Finger segments bend naturally at the distal, middle, and proximal phalanges.
-- **Ghost Hand Overlay:** When finger placement guidance is turned on, semi-transparent realistic hand silhouettes hover below the keyboard, with the active finger reaching cleanly to the target keycap.
+### 2.1 Ergonomic Visual Rules (`PO-253-02` Reconciled `2026-11-30`)
+- **No Joint Distortion:** Finger segments bend naturally at the distal, middle, and proximal phalanges, using the canonical D2 five-color finger-zone palette (`Mint`, `Cream`, `Rose`, `Lavender`, `Slate`) across Midnight Slate & Daylight Studio paired with non-color labels/markers (no nine-tint palette).
+- **Optional Ghost Hand Overlay (`PO-253-02-D02`):** In live Learning Mode drills (`SCR-303`), Ghost Hand SVG overlays are **optional and not mandatory for initial implementation**. Any Ghost Hand overlay added where justified must preserve instructional accuracy, avoid obscuring underlying keyboard keycaps, and stay coordinate-synchronized with the keyboard.
+- **Module 4 Opposite-Hand `Shift` Coordination (`PO-253-02-D05`):** For shifted keys/capitals (`MOD4_LES25`–`32`), guidance highlights both the target key and opposite-hand `Shift` key while naming both responsible fingers.
 
 ---
 

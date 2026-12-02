@@ -177,17 +177,21 @@ $$\mathbf{1\text{ Word} \equiv 5\text{ Keystrokes}}$$
 ### 5.3 Developer Mode (The Code Studio) (D7)
 - **SCR-601 Language Hub:** 6 approved programming languages (Java, TypeScript, JavaScript, Python, SQL, Rust), aggregate code WPM, symbol accuracy metrics.
 - **SCR-602 Catalog & Configurator:** Curated code snippets by difficulty tier, delimiter drills, operator exercises, smart indentation mode toggles.
-- **SCR-603 5-Line Monospace Syntax Arena:**
+- **SCR-603 5-Line Monospace Syntax Arena & Active Chunk Windowing (D-03):**
+  - **Visual Viewport (Five Visible Lines):** Exactly **five lines are visible** in the SCR-603 reading viewport at any instant (Line $i-2$, $i-1$, active working Line $i$, $i+1$, $i+2$). Viewport height is locked to $5 \times \text{line-height}$ (e.g. $5 \times 32\text{px} = 160\text{px}$) with `overflow: hidden`.
+  - **Active Chunk Windowing:** Rather than dynamically mounting and unmounting DOM nodes on every line advance (which induces React reconciliation delays and layout thrashing), the active practice chunk's $\le 20$ line elements are rendered inside a scroll container. CSS hardware-accelerated translation (`transform: translateY(...)`) centers the active line in the 5-line visible window.
+  - **Caret Stability & Rendering Contract:** The liquid caret glides smoothly along the active line. Because line elements within the active chunk remain mounted during normal typing, caret positioning and line transitions remain jitter-free and deterministic.
+  - **Clarification:** Exactly five total DOM line elements is **NOT** a requirement; the five-line requirement refers strictly to the **visible viewport presentation**, while DOM memory is bounded at the **chunk boundary ($\le 20$ lines)**.
   - Accessible syntax color palette ($\ge 4.5:1$ contrast in both dark and light modes).
   - Smart Auto-Advance: Pressing Enter automatically indents to matching level, omitting redundant spacebar presses.
   - Dotted vertical indent guides.
 - **SCR-604 Custom Code Importer & Plaintext Sandbox:**
-  - Uploaded code files are strictly treated as **inert plaintext display strings**. No compiler, interpreter, TypeScript compiler API, Node.js `eval()`, `new Function()`, or shell subprocess will ever execute uploaded code.
-  - Code lines are rendered as plaintext text nodes wrapped in styled `<span>` elements with static CSS token classes.
-  - Enforces the **500 KB raw byte ceiling** upfront (`file.size <= 512,000 bytes`).
+  - **File Level:** Enforces the **500 KB raw byte ceiling** upfront (`file.size <= 512,000 bytes`, ~10,000 lines maximum). Preserves original source bytes in SQLite `raw_source_bytes` for uncorrupted export.
+  - **Strict Plaintext Sandboxing:** Uploaded code files are strictly treated as **inert plaintext display strings**. No compiler, interpreter, TypeScript compiler API, Node.js `eval()`, `new Function()`, or shell subprocess will ever execute uploaded code.
+  - Code lines are rendered as plaintext text nodes wrapped in styled `<span>` elements with static CSS token classes. HTML tags are escaped using JSX string interpolation.
   - Strict UTF-8 validation (zero invalid byte sequences).
-  - Deterministic Bounded Pagination splits files $> 30$ lines into balanced parts of $\le 20$ lines ($K = \lceil N / 20 \rceil$).
-  - 5-Line Canvas renders **only 5 lines at any instant** in DOM ($O(1)$ constant memory).
+  - **Deterministic Bounded Pagination:** Splits files $> 30$ lines into balanced parts of $\le 20$ lines ($K = \lceil N / 20 \rceil \le 500$ parts). Each part constitutes an independent practice exercise.
+  - **Active Practice Chunk:** Only the selected chunk ($\le 20$ lines) is loaded into the active typing-engine state, consuming $< 25\text{ KB}$ memory regardless of total file size.
 
 ### 5.4 Native Tauri File Export & Security Boundary (Issue 2 & Issue 3)
 

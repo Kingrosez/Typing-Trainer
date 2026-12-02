@@ -23,10 +23,10 @@ The **Typing Trainer Design System** is an engineering-grade design framework bu
 - **Palette Mood:** Deep obsidian/navy backgrounds paired with vibrant cobalt, electric cyan, and emerald telemetry accents, balanced by clean pastel keycaps.
 - **Avoided Tropes:** No chaotic RGB rainbow disco animations, no unreadable neon cyber-scripts, no childish cartoon mascots, and no fake 3D isometric perspectives that impair usability.
 
-### 2.2 3D Visual Strategy (Meshy AI & Blender Pipeline)
-- **Custom Pastel Mechanical Gaming Keyboard:** A bespoke 65% / TKL mechanical keyboard aesthetic featuring subtle rounded PBT keycaps with soft pastel colorways (mint, lavender, cream, coral) indicating finger placement zones.
-- **Realistic Human Hand Anatomy:** When illustrating touch-typing ergonomics, hand postures feature anatomically correct finger reaches (no distorted 3D joints, no exaggerated rubbery fingers, exact home-row anchors on `F` and `J`).
-- **Trophy & Milestone Assets:** Stylized 3D low-poly / smooth-shaded metallic badges (brushed bronze, polished silver, cobalt gold, diamond obsidian) rendered with consistent top-down 45° key lighting.
+### 2.2 Visual Illustration Strategy (`PO-253-02` Option A Reconciled for Learning Mode)
+- **Custom Pastel Mechanical Gaming Keyboard:** A bespoke 65% mechanical keyboard aesthetic featuring rounded PBT keycaps in the canonical D2 five-color finger-zone palette (`Soft Mint`, `Soft Cream`, `Soft Rose`, `Soft Lavender`, `Muted Slate`) calibrated for Midnight Slate and Daylight Studio themes, paired with non-color indicators (`PO-253-02-D04`).
+- **Realistic Human Hand Anatomy:** When illustrating touch-typing ergonomics in Learning Mode, hand postures feature anatomically proportioned finger arches and neutral floating wrists (`PO-253-02` Option A: React + semantic SVG hand rig + optional compact side-profile posture SVG per `D03`; no Three.js, React Three Fiber, Rive/Lottie, or raster sprite sheets).
+- **Trophy & Milestone Assets:** Stylized metallic badge tiers (brushed bronze, polished silver, cobalt gold, diamond obsidian) rendered cleanly in vector/UI layers.
 
 ---
 

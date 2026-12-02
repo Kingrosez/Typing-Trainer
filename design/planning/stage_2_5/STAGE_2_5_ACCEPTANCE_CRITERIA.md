@@ -89,7 +89,9 @@ The following four architectural decisions are formally recorded as **APPROVED P
 - [ ] **Telemetry Buffer:**
   - Diagnostic error attribution: initial incorrect stroke is permanently recorded for the target key even if subsequently erased by Backspace.
   - Per-key opportunities, errors, and latencies are accumulated accurately in memory.
-- [ ] **Performance:** Input-to-render latency is $< 1\text{ ms}$ with 60 FPS smooth liquid caret animation.
+- [ ] **Performance & Dual-Tier Quality Gates (D-04, Corrections A & B):**
+  - **Automated CI Gates:** In-process JS engine latency $p99 < 2.0\text{ ms}$ (mean $< 0.8\text{ ms}$ across 500 strokes @ 12.5 inputs/sec simulating 150 WPM); SQLite telemetry batch ingestion $p95 < 25\text{ ms}$ (avg $< 15\text{ ms}$ across 50 100-key batches in WAL mode); zero Long Tasks ($> 50\text{ ms}$) during 30s simulated 150 WPM typing test in headless Playwright.
+  - **Native Desktop Acceptance Gates:** $\ge 99.0\%$ frames delivered within $16.6\text{ ms}$ on 60 Hz display, zero frames $> 33.3\text{ ms}$, with smooth liquid caret animation and jitter-free 5-line chunk windowing.
 
 ---
 
@@ -99,11 +101,13 @@ The following four architectural decisions are formally recorded as **APPROVED P
   - Tables `learning_progress`, `developer_snippets`, and `developer_snippet_stats` created with proper primary keys, foreign keys, and indexes.
   - **Does NOT alter or recreate `key_telemetry`** (which already exists in V2).
   - Seeds curated snippets deterministically (Decision 3).
-- [ ] **Telemetry Ingestion Pipeline (Issue 1):**
-  - `POST /api/v1/sessions` accepts `List<KeyTelemetryDto> keyTelemetry` up to a strict limit of $\le 100$ items.
+- [ ] **Telemetry Ingestion Pipeline (D-01, D-02, Issue 1):**
+  - Standard baseline supports 97 US QWERTY inputs (95 printable ASCII + Enter + Tab). The $\le 100$ items limit represents a bounded technical payload ceiling with 3 headroom slots.
   - Payloads exceeding 100 unique key summaries are **strictly rejected with HTTP 400 Bad Request** (`VALIDATION_ERROR`). Zero silent truncation.
+  - Client fallback: if $> 100$ unique keys are encountered in an extraordinary multi-language passage, client sets `telemetryOverflow = true`, omits telemetry batch, and saves session metrics cleanly.
   - Batches with duplicate `keyChar` entries are rejected with HTTP 400 Bad Request.
-  - Supports multi-byte UTF-8 keys from international layouts (e.g. `ä`, `ö`, `ü`, `ß`, `é`, `ñ`, `ç`, `€`).
+  - Supports multi-byte UTF-8 keys from extended input within the 100-key limit; full international layout support is formally deferred (D-01).
+  - IME intermediate composition events (`e.isComposing === true`) are suppressed from metrics and telemetry buffer (D-02).
   - Telemetry rows are persisted to `key_telemetry` table in SQLite within the same `@Transactional` boundary as `TypingSessionEntity`.
   - Preserves D6 `MIN_OPPORTUNITIES = 20` rule and 3-session mastery qualification.
   - Ingested telemetry is immediately visible to on-demand D6 `RecommendationService` queries.
@@ -124,7 +128,7 @@ The following four architectural decisions are formally recorded as **APPROVED P
 - [ ] **SCR-203 Results Scorecard:**
   - Displays Net WPM, Gross WPM, Accuracy %, Consistency %, and total errors.
   - Displays 1-second interval WPM sparkline chart.
-  - Badges official benchmarks (15s sprint, 60s benchmark) when criteria are met ($\ge 95\%$ accuracy, standard corpus, $\le 2$ pauses).
+  - Badges official benchmarks consistently per `PO-253-07` Option B ($\ge 95\%$ accuracy, standard corpus, `TYPING_TEST` mode): **15s Sprint** (`best15sWpm`, no pause limit) and **60s Standard** (`best60sWpm`, $\le 2$ pauses & $\le 60\text{s}$ cumulative paused duration), keeping both PB categories strictly separate.
   - Automatically submits session to backend `POST /api/v1/sessions`.
   - Navigating back to `/dashboard` instantly updates W-01, W-02, W-03, W-08, W-09, and W-10 without manual refresh.
 
@@ -160,8 +164,10 @@ The following four architectural decisions are formally recorded as **APPROVED P
   - Curated snippets organized by difficulty tier (1 through 4).
   - Delimiter and operator practice category tabs.
   - Indentation mode toggle (Smart Auto-Advance vs Manual Spacebar).
-- [ ] **SCR-603 5-Line Monospace Syntax Arena:**
-  - Monospace canvas displaying exactly 5 lines (context lines dimmed, active working line highlighted).
+- [ ] **SCR-603 5-Line Monospace Syntax Arena (D-03, Correction C):**
+  - **Active Chunk Windowing:** Renders up to 20 lines of the active practice chunk in the DOM without element recycling/thrashing during keystrokes.
+  - **Visual Viewport:** Monospace canvas displays exactly 5 lines in the visible viewport (context lines dimmed, active working line highlighted), with hardware-accelerated CSS vertical translation keeping the active line centered.
+  - **Caret Stability:** Liquid caret positioning remains stable and jitter-free without DOM layout thrashing.
   - Accessible syntax color palette ($\ge 4.5:1$ contrast in both dark and light modes).
   - Smart Auto-Advance: Pressing Enter indents cursor automatically to matching line level.
   - Dotted vertical indent guides aligned with active block indentation.

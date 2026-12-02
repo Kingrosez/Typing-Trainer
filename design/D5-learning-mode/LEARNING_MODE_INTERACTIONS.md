@@ -35,7 +35,7 @@ Learning Mode interaction design adheres to strict desktop usability standards:
 - **Initial Focus:** Sits squarely on `"Begin Interactive Practice"`.
 - **Keyboard Launch:** Pressing **`Enter`** or **`Space`** immediately transitions to `SCR-303`.
 - **Interactive Finger Assignment Check:**
-  - Clicking or pressing keys corresponding to target letters triggers an interactive highlight on the 3D hand diagram.
+  - Clicking or pressing keys corresponding to target letters triggers an interactive highlight on the semantic SVG hand visualization (initial state highlights all required lesson keys; Module 4 `MOD4_LES25`–`32` pairs shifted targets with opposite-hand `Shift` per `PO-253-02-D05`).
 - **Back Navigation:** Pressing **`Esc`** or clicking `"← Return to Curriculum"` routes back to `SCR-301`.
 
 ---
@@ -49,7 +49,7 @@ Learning Mode interaction design adheres to strict desktop usability standards:
 - **Floating Finger Hint Toggle (`F1`):**
   - Pressing **`F1`** cleanly toggles the floating finger pills (`[ L-Mid ]`) above the text stream without pausing the drill.
 - **Keyboard Visualizer Toggle (`F2`):**
-  - Pressing **`F2`** smoothly collapses or expands the mechanical keyboard visualizer (`height: 0` $\longleftrightarrow$ `260px`).
+  - Pressing **`F2`** smoothly collapses or expands the mechanical keyboard visualizer (`height: 0` $\longleftrightarrow$ `260px`) and any optional non-mandatory Ghost Hand SVG overlay if enabled (`PO-253-02-D02`).
 - **Pause Trigger (`Esc`):**
   - Pressing **`Esc`** immediately halts the drill timer, blurs the canvas, and opens the pause modal with a 3-second unpause buffer upon resumption.
 - **Quick Stage Restart (`F5` or `Ctrl + R`):**
@@ -69,8 +69,8 @@ Learning Mode interaction design adheres to strict desktop usability standards:
   - If Passed: `"Begin Next Module (Enter) →"`.
   - If Failed: `"Retake Assessment (Enter) →"`.
 - **Pressing `Enter` / `Space`:** Immediately executes the focused primary action.
-- **Interactive Heatmap Hover:**
-  - Hovering over any key in the module heatmap highlights the responsible finger on a mini-hand diagram and reveals the error count.
+- **Interactive Heatmap Hover (`PO-253-02-D02` Retained):**
+  - Hovering over any key in the module heatmap highlights the responsible finger on a compact SVG mini-hand diagram (D2 5-color palette + text finger label) and reveals the error count. No extra unrequested interaction behavior is added.
 - **Navigation:** `Ctrl + 3` returns to `SCR-301` (Curriculum Roadmap).
 
 ---

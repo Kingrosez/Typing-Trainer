@@ -1,8 +1,11 @@
 # MODULE MASTERY ASSESSMENT SPECIFICATION (SCR-304)
 **Typing Trainer — Windows Desktop Application**
 *Screen ID: SCR-304 | Route: /learning/module/:id/mastery | Target Resolution: 1440 × 900*
-*Document Version: 1.0.0 | Stage: D5 Learning Mode Design*
-*Date: 2026-11-17 | Status: D5 DESIGN COMPLETE (AWAITING PRODUCT OWNER REVIEW)*
+*Document Version: 1.1.0 | Stage: D5 Learning Mode Design (PO-253-02 Reconciled 2026-11-30)*
+*Date: 2026-11-17 (Reconciled 2026-11-30) | Status: AUTHORITATIVE SPEC (`PO-253-02: APPROVED FOR DESIGN AND TECHNICAL PLANNING`)*
+
+> [!NOTE]
+> **PO-253-02 Design Authority (`SCR-304`, `2026-11-30`):** Because Figma Page 3 (`10:5`) does not include a `SCR-304` frame, this approved Markdown specification under `design/D5-learning-mode/` (together with `LEARNING_MODE_INTERACTIONS.md`) is the **authoritative design reference for `SCR-304`** until replacement Figma frames are explicitly reviewed and reconciled (`PO-253-02-D01`). Planning approval does not authorize implementation.
 
 ---
 
@@ -114,6 +117,7 @@ If the student scores $< 95.0\%$ Accuracy or fails to achieve the module speed t
   - `O`: **`95.5%`** $\rightarrow$ `[ Proficient ]` (Blue badge)
   - `Q`: **`94.8%`** $\rightarrow$ `[ Review Needed ]` (Amber badge)
   - `P`: **`93.6%`** $\rightarrow$ `[ Review Needed ]` (Amber badge)
+- **Mini-Hand Finger Confirmation on Hover (`PO-253-02-D02`):** Retains the approved [LEARNING_MODE_INTERACTIONS.md#L73](LEARNING_MODE_INTERACTIONS.md#L73) requirement — hovering a key entry highlights the responsible finger on a compact SVG mini-hand diagram using the canonical D2 five-color palette + text finger label and reveals the error count (no invented extra interaction behavior).
 
 ---
 

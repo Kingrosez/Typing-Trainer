@@ -107,19 +107,22 @@ Because Stage 2.5.3 (4 days) and Stage 2.5.4 (4 days) have identical duration an
 
 ---
 
-### Stage 2.5.1: Backend Schema Migration (V3) & Telemetry Ingestion Pipeline
-- **Objective:** Extend backend database schema and session ingestion to support practice telemetry, curriculum progress, and developer snippets.
-- **Scope & Backend Responsibilities (OWNED BY 2.5.1):**
-  - **Flyway V3 Migration (`V3__create_practice_arenas_schema.sql`):** Creates `learning_progress`, `developer_snippets`, and `developer_snippet_stats`. Leaves `key_telemetry` untouched. Seeds initial curated snippets.
-  - **Telemetry Ingestion Pipeline:** Updates `TypingSessionSubmissionRequest` to accept `List<KeyTelemetryDto>` (max 100 items). Extends `TypingSessionService.submitSession` to batch-persist `KeyTelemetryEntity` rows inside the existing `@Transactional` boundary.
-  - **Idempotency & Rollback:** Verifies retry idempotency and all-or-nothing rollback on SQLite.
+### Stage 2.5.1: Backend Telemetry Ingestion & Pagination Verification
+- **Status:** **ACCEPTED & CLOSED** (Formally approved by Product Owner on 2026-11-23; see `STAGE_2_5_1_ACCEPTANCE_AND_CLOSURE.md`).
+- **Objective:** Implement focused backend telemetry ingestion, transactional rollback integrity, D-01 input validation, payload idempotency, and multi-page chronological pagination.
+- **Scope & Backend Responsibilities (COMPLETED & ACCEPTED):**
+  - **Strategy Executed:** Approved Option A (zero Flyway migrations; existing V2 `key_telemetry` table used as-is; zero historical database rewrites).
+  - **Telemetry Ingestion Pipeline:** `TypingSessionSubmissionRequest` accepts up to 100 `KeyTelemetryDto` items. Batch-persisted in `key_telemetry` within `@Transactional` boundary.
+  - **D-01 Validation & Canonical Normalization (REV-12):** Strict whitelist of 97 US QWERTY characters + Space, Enter, Tab. Canonical normalization eliminates aliasing.
+  - **Transaction Rollback & Production Safety (REV-10):** Real SQLite integration tests verify all-or-nothing rollback across sessions, XP ledger, profile, and telemetry. Production hook defaults to `NO_OP`.
+  - **Idempotency Contract (REV-11):** Deterministic payload comparison for duplicate session submissions.
+  - **Global Pagination & Ordering:** Global in-memory sorting over candidate dataset before slicing page boundaries, guaranteeing zero duplicate and zero missing records across pages.
 - **Effort:** 2 Person-Days.
 - **Dependencies:** Stage 2.5.0.
-- **Acceptance Criteria:**
-  - Flyway V3 applies cleanly on fresh SQLite database and upgrades existing V2 database.
-  - Submitting a session with key telemetry successfully inserts rows into `key_telemetry`.
-  - D6 `RecommendationService` automatically reflects newly persisted telemetry.
-- **Evidence Required:** JUnit 5 test suite passing, Flyway migration test passing.
+- **Verification Evidence:**
+  - Backend: 98/98 tests passing (`mvnw test` BUILD SUCCESS).
+  - Frontend: 118/118 tests passing across 23 test suites (`npm test -- --run` PASS).
+  - Multi-page SQLite integration test: `SqliteTimestampOrderingAndRangeQueryIntegrationTest` (15 records, 3 pages) 100% passing.
 
 ---
 
@@ -153,7 +156,8 @@ Because Stage 2.5.3 (4 days) and Stage 2.5.4 (4 days) have identical duration an
     - `InteractiveDrillStage.tsx` (SCR-303): Single-key drills, word exercises, metronome pacing.
     - `ModuleMasteryAssessment.tsx` (SCR-304): Capstone exam with $\ge 95\%$ accuracy gate.
 - **Effort:** 4 Person-Days.
-- **Dependencies:** Stage 2.5.0, Stage 2.5.1.
+- **Dependencies:** Stage 2.5.0, Stage 2.5.1, and Stage 2.5.2 (Foundational Arena).
+  - *Architectural Rationale:* Reuses the foundational live typing UI components (liquid caret gliding, monospace reading stage, pause modal on `Esc`, and session submission loop) established and proven in Stage 2.5.2, adapting them for guided curriculum drills.
 - **Acceptance Criteria:**
   - Star ratings evaluated accurately; locked lessons remain non-interactive until prior lesson is completed.
   - Capstone exam unlocks subsequent module upon passing with $\ge 95\%$ accuracy.
@@ -169,11 +173,12 @@ Because Stage 2.5.3 (4 days) and Stage 2.5.4 (4 days) have identical duration an
   - **Frontend Components:**
     - `DeveloperModeHub.tsx` (SCR-601): 6 language tracks, aggregate code WPM, symbol accuracy.
     - `ExerciseCatalog.tsx` (SCR-602): Curated snippets, delimiter drills, operator exercises.
-    - `SyntaxTypingArena.tsx` (SCR-603): 5-line monospace canvas, syntax color tokens, smart auto-advance on Enter, dotted indent guides.
+    - `SyntaxTypingArena.tsx` (SCR-603): 5-line monospace canvas with Active Chunk Windowing ($\le 20$ lines in DOM, 5 lines in visible viewport per D-03 and Correction C), syntax color tokens, smart auto-advance on Enter, dotted indent guides.
     - `CustomCodeImporter.tsx` (SCR-604): 500 KB drag-and-drop file upload, deterministic chunking preview, Tauri native save dialog for export.
     - `SyntaxScorecard.tsx` (SCR-605): Category error breakdown (Delimiters, Operators, Punctuation, Identifiers, Keywords).
 - **Effort:** 4 Person-Days.
-- **Dependencies:** Stage 2.5.0, Stage 2.5.1.
+- **Dependencies:** Stage 2.5.0, Stage 2.5.1, and Stage 2.5.2 (Foundational Arena).
+  - *Architectural Rationale:* Reuses the foundational live typing UI components, liquid caret, and state bindings established and proven in Stage 2.5.2, extending them for multi-line 5-line monospace syntax rendering and smart auto-indentation.
 - **Acceptance Criteria:**
   - Smart auto-advance indents cursor automatically on Enter without requiring manual spacebar presses.
   - 500 KB limit enforced strictly upfront; files $> 30$ lines chunked deterministically into balanced $\le 20$-line parts.

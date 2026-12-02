@@ -1,8 +1,11 @@
 # CURRICULUM ROADMAP SPECIFICATION (SCR-301)
 **Typing Trainer — Windows Desktop Application**
 *Screen ID: SCR-301 | Route: /learning | Target Resolution: 1440 × 900*
-*Document Version: 1.0.0 | Stage: D5 Learning Mode Design*
-*Date: 2026-11-17 | Status: D5 DESIGN COMPLETE (AWAITING PRODUCT OWNER REVIEW)*
+*Document Version: 1.1.0 | Stage: D5 Learning Mode Design (PO-253-02 Reconciled 2026-11-30)*
+*Date: 2026-11-17 (Reconciled 2026-11-30) | Status: D5 APPROVED — REVISED PER PO-253-02-D06*
+
+> [!NOTE]
+> **PO-253-02 Design Authority (`SCR-301`, `2026-11-30`):** Per Decision `PO-253-02-D06`, the approved **4-module × 8-lesson (`32` lessons total)** curriculum defined in this specification and `backend/src/main/resources/curriculum/lessons-v1.json` *(uncommitted Step 1 catalog reference outside this D5 specification commit)* is the authoritative `SCR-301` specification. The 3-column × 4-card (`12`-lesson) layout on Figma Page 3 Node `5:2` is an early visual prototype only and does not override lesson IDs, ordering, prerequisites, XP formulas, star thresholds, or progression rules. This specification record does not authorize implementation.
 
 ---
 
@@ -191,6 +194,8 @@ The curriculum contains **exactly 32 lessons organized into 4 modules of exactly
 | **30** | 4 | **Mixed Alphanumeric Text** | Addresses, dates, technical specs, and numbers | All Keys | 1: 123 Main St.; 2: Nov 17, 2026; 3: 100% Pass; 4: Codes; 5: 60s Flow | $\ge 90\%$ Acc (1⭐) • $\ge 95\%$ (2⭐) • $\ge 98\%$ (3⭐) |
 | **31** | 4 | **Full Literature Passages** | Uninterrupted touch-typing on classic literature | Full 47 Keys | 1: 3-line chunks; 2: paragraph 1; 3: paragraph 2; 4: flow; 5: 60s Flow | $\ge 90\%$ Acc (1⭐) • $\ge 95\%$ (2⭐) • $\ge 98\%$ (3⭐) |
 | **32** | 4 | **[GRAND CAPSTONE] Certified** | Complete Touch-Typist Certification | Full Keyboard | 1: Benchmark; 2: Alphanumeric; 3: Prose; 4: Code; 5: 3-Min Exam | **$\ge 95\%$ Acc AND $\ge 50$ WPM (Grand Certification)** |
+
+> **Module 4 Opposite-Hand Shift Coordination (`PO-253-02-D05`):** Lessons `25–32` (`MOD4_LES25` through `MOD4_LES32` in `lessons-v1.json`) require highlighting both the target key and the correct opposite-hand `Shift` key along with their responsible pinky/target fingers during instruction without altering lesson data, IDs, prerequisites, or thresholds.
 
 ---
 

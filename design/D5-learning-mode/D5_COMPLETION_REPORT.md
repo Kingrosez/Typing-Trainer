@@ -26,14 +26,14 @@ This phase establishes a comprehensive educational touch-typing curriculum, movi
 - **Figma File Key:** `LvHRp11TZikdxNFeZvapO0`
 - **Location in Figma:**
   - **Page 3: `🖥 03. Desktop Flows & Screen Templates`**
-  - **Node ID `5:2`:** `04. Screen — Touch-Typing Curriculum & Learning Mode (1440x900)` (`SCR-301`)
-  - Sub-flow frames for `SCR-302` (Lesson Briefing), `SCR-303` (Interactive Drill Stage), and `SCR-304` (Module Mastery Assessment) are integrated into the Page 3 master canvas with full spatial coordinates and Auto-Layout rules.
+  - **Node ID `5:2`:** `04. Screen — Learning Mode (1440x900)` (`SCR-301` — an early 3-column × 4-card visual prototype only; per **`PO-253-02-D06`**, [`CURRICULUM_ROADMAP_SPECIFICATION.md`](CURRICULUM_ROADMAP_SPECIFICATION.md) and `lessons-v1.json`'s **4 modules × 8 lessons = 32 lessons** govern `SCR-301`).
+  - **Missing Figma Sub-Flow Frames (`PO-253-02-D01` Reconciled `2026-11-30`):** Live Figma Page 3 (`10:5`) does **not** include frames for `SCR-302`, `SCR-303`, or `SCR-304`, nor any hand illustrations. Per `PO-253-02-D01`, the approved Markdown specifications under `design/D5-learning-mode/` are the authoritative design references for `SCR-302`–`SCR-304` until replacement Figma frames are explicitly reviewed and reconciled.
 
 ### 2.1 Visual Design Structure in Figma
 The 1440 × 900 desktop canvases incorporate:
 1. **Desktop Shell Integration:** Unified 36px custom titlebar, 240px sidebar, and 32px status bar with 20% peripheral dimming during active drilling.
 2. **Curriculum Roadmap (`SCR-301`):** 4-module selector tabs, overall progress bar (38% complete, 12/32 lessons, 31/96 stars), active module hero banner, and an 8-lesson grid featuring 3-star gold badges, active blue highlights, and locked padlock cards.
-3. **Lesson Briefing (`SCR-302`):** Dual-column pedagogical stage (540px hand rig + 540px theory) featuring realistic 3D anatomical human hands with highlighted reaching digits and trajectory vectors, alongside ergonomic posture checklists.
+3. **Lesson Briefing (`SCR-302`):** Dual-column pedagogical stage (540px semantic SVG anatomical hand rig + optional compact SVG side-profile posture inset per `PO-253-02` Option A / D03 + 540px theory) highlighting required target fingers (`D05` opposite-hand `Shift` chords in Module 4) and trajectory vectors alongside ergonomic posture checklists.
 4. **Interactive Drill Stage (`SCR-303`):** 5-stage progressive flow HUD (Isolation $\rightarrow$ N-Grams $\rightarrow$ Words $\rightarrow$ Phrases $\rightarrow$ Speed Check), 3-line monospace text window with floating finger hints (`[ L-Mid ]`), forgiving multi-word backspacing, and a pastel mechanical keyboard with animated trajectory reach arcs.
 5. **Mastery Assessment (`SCR-304`):** Capstone evaluation scorecard featuring 3 oversized gold certification stars, 95% accuracy passing gate, key-by-key accuracy heatmap, and next module unlock celebration (+150 XP awarded).
 
@@ -87,23 +87,23 @@ Both themes utilize identical semantic variable structures in Figma and Tailwind
 
 ## 5. Master Inventory of Phase D5 Deliverables (13 Documents)
 
-All 13 Phase D5 design specifications and review reports are committed under `design/D5-learning-mode/`:
+All 13 Phase D5 design specifications and review reports are in `design/D5-learning-mode/`:
 
 | Document | File Name | Primary Scope |
 |---|---|---|
-| **01** | [`LEARNING_MODE_UX_SPECIFICATION.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/LEARNING_MODE_UX_SPECIFICATION.md) | Master UX architecture, educational framework, and 4-module journey. |
-| **02** | [`CURRICULUM_ROADMAP_SPECIFICATION.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/CURRICULUM_ROADMAP_SPECIFICATION.md) | SCR-301 roadmap layout, complete 32-lesson catalog with learning objectives, target keys, 5 stages, completion criteria, and module unlock gates. |
-| **03** | [`LESSON_BRIEFING_SPECIFICATION.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/LESSON_BRIEFING_SPECIFICATION.md) | SCR-302 briefing, 3D anatomical hand rig, workplace ergonomic posture guide, and reach theory. |
-| **04** | [`INTERACTIVE_DRILL_STAGE_SPECIFICATION.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/INTERACTIVE_DRILL_STAGE_SPECIFICATION.md) | SCR-303 drill canvas, floating finger hints, trajectory arcs, multi-word backspacing, and D4 typing engine compatibility. |
-| **05** | [`MODULE_MASTERY_ASSESSMENT_SPECIFICATION.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/MODULE_MASTERY_ASSESSMENT_SPECIFICATION.md) | SCR-304 capstone scorecard, star certification, 2-star module unlock gate, error heatmaps, and unlock rules. |
-| **06** | [`PEDAGOGICAL_CALCULATION_SPECIFICATION.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/PEDAGOGICAL_CALCULATION_SPECIFICATION.md) | Exhaustive star decision table, D3-aligned XP formula, anti-exploit soft cap, 5 worked examples, and atomic SQLite idempotency model. |
-| **07** | [`LEARNING_MODE_INTERACTIONS.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/LEARNING_MODE_INTERACTIONS.md) | Non-conflicting keyboard accelerator matrix, Tauri/WebView2 runtime boundaries, safe fallbacks, focus models, and drills. |
-| **08** | [`LEARNING_MODE_STATES.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/LEARNING_MODE_STATES.md) | Specifications for 10 operational states across roadmap, briefing, drill, and capstone. |
-| **09** | [`LEARNING_MODE_ACCESSIBILITY.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/LEARNING_MODE_ACCESSIBILITY.md) | WCAG 2.2 AA audit, general ergonomic guidance (neutral wrists, relaxed shoulders), contrast tables, screen reader live regions, and reduced motion. |
-| **10** | [`LEARNING_MODE_RESPONSIVE_LAYOUT.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/LEARNING_MODE_RESPONSIVE_LAYOUT.md) | Desktop shell geometry, 4px grid rhythm, and 720p/900p/1080p/1440p adaptation. |
-| **11** | [`LEARNING_MODE_DESIGN_DECISIONS.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/LEARNING_MODE_DESIGN_DECISIONS.md) | Strategic trade-offs (Decisions 01 to 14), star boundaries, idempotency architecture, and verification taxonomy. |
-| **12** | [`D5_COMPLETION_REPORT.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/D5_COMPLETION_REPORT.md) | Master delivery audit, phase verification, and completion gate (this file). |
-| **13** | [`D5_REVIEW_RESOLUTION.md`](file:///D:/Windows%20app/Typing%20Trainer/design/D5-learning-mode/D5_REVIEW_RESOLUTION.md) | Formal resolution of all 7 D5 review audit findings, verification checklist, and sign-off. |
+| **01** | [`LEARNING_MODE_UX_SPECIFICATION.md`](LEARNING_MODE_UX_SPECIFICATION.md) | Master UX architecture, educational framework, and 4-module journey. |
+| **02** | [`CURRICULUM_ROADMAP_SPECIFICATION.md`](CURRICULUM_ROADMAP_SPECIFICATION.md) | SCR-301 roadmap layout, complete 32-lesson catalog with learning objectives, target keys, 5 stages, completion criteria, and module unlock gates. |
+| **03** | [`LESSON_BRIEFING_SPECIFICATION.md`](LESSON_BRIEFING_SPECIFICATION.md) | SCR-302 briefing, 3D anatomical hand rig, workplace ergonomic posture guide, and reach theory. |
+| **04** | [`INTERACTIVE_DRILL_STAGE_SPECIFICATION.md`](INTERACTIVE_DRILL_STAGE_SPECIFICATION.md) | SCR-303 drill canvas, floating finger hints, trajectory arcs, multi-word backspacing, and D4 typing engine compatibility. |
+| **05** | [`MODULE_MASTERY_ASSESSMENT_SPECIFICATION.md`](MODULE_MASTERY_ASSESSMENT_SPECIFICATION.md) | SCR-304 capstone scorecard, star certification, 2-star module unlock gate, error heatmaps, and unlock rules. |
+| **06** | [`PEDAGOGICAL_CALCULATION_SPECIFICATION.md`](PEDAGOGICAL_CALCULATION_SPECIFICATION.md) | Exhaustive star decision table, D3-aligned XP formula, anti-exploit soft cap, 5 worked examples, and atomic SQLite idempotency model. |
+| **07** | [`LEARNING_MODE_INTERACTIONS.md`](LEARNING_MODE_INTERACTIONS.md) | Non-conflicting keyboard accelerator matrix, Tauri/WebView2 runtime boundaries, safe fallbacks, focus models, and drills. |
+| **08** | [`LEARNING_MODE_STATES.md`](LEARNING_MODE_STATES.md) | Specifications for 10 operational states across roadmap, briefing, drill, and capstone. |
+| **09** | [`LEARNING_MODE_ACCESSIBILITY.md`](LEARNING_MODE_ACCESSIBILITY.md) | WCAG 2.2 AA audit, general ergonomic guidance (neutral wrists, relaxed shoulders), contrast tables, screen reader live regions, and reduced motion. |
+| **10** | [`LEARNING_MODE_RESPONSIVE_LAYOUT.md`](LEARNING_MODE_RESPONSIVE_LAYOUT.md) | Desktop shell geometry, 4px grid rhythm, and 720p/900p/1080p/1440p adaptation. |
+| **11** | [`LEARNING_MODE_DESIGN_DECISIONS.md`](LEARNING_MODE_DESIGN_DECISIONS.md) | Strategic trade-offs (Decisions 01 to 14), star boundaries, idempotency architecture, and verification taxonomy. |
+| **12** | [`D5_COMPLETION_REPORT.md`](D5_COMPLETION_REPORT.md) | Master delivery audit, phase verification, and completion gate (this file). |
+| **13** | [`D5_REVIEW_RESOLUTION.md`](D5_REVIEW_RESOLUTION.md) | Formal resolution of all 7 D5 review audit findings, verification checklist, and sign-off. |
 
 ---
 
@@ -145,8 +145,8 @@ All findings identified during the D5 delivery audit have been rigorously resolv
 
 1. **Figma Starter Plan Rate Limits Accepted:**
    - The Starter plan's 3-page limit and MCP tool call ceilings are respected. Page 3 master frames serve as the official visual and spatial design source of truth.
-2. **Missing 3D Mesh Assets:**
-   - As documented in D2, stylized 3D assets (3D Mechanical Keyboard, Anatomical Hand Rig with articulated skeleton, Metallic Module Shields) will be generated via Meshy AI / Blender and imported as WebGL assets during desktop frontend implementation. The current vector SVG implementations provide 100% functional visual parity.
+2. **Hand-Visualization Technology Decision (`PO-253-02` Reconciled `2026-11-30`):**
+   - Earlier D2/D5 proposals referencing Meshy AI / Blender 3D WebGL meshes are **superseded for Learning Mode planning by `PO-253-02` Option A (`APPROVED FOR DESIGN AND TECHNICAL PLANNING`)**: React + semantic multi-layer SVG anatomical hand visualization synchronized with `VirtualKeyboard` (zero Three.js, React Three Fiber, Rive/Lottie, or raster sprite packages; implementation remains **not authorized**).
 
 ---
 

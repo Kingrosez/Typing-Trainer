@@ -1,8 +1,11 @@
 # LESSON BRIEFING SPECIFICATION (SCR-302)
 **Typing Trainer — Windows Desktop Application**
 *Screen ID: SCR-302 | Route: /learning/lesson/:id | Target Resolution: 1440 × 900*
-*Document Version: 1.1.0 | Stage: D5 Final Governance Correction*
-*Date: 2026-11-17 | Status: RESOLVED (AWAITING PRODUCT OWNER APPROVAL)*
+*Document Version: 1.2.0 | Stage: D5 Reconciled per PO-253-02 (`2026-11-30`)*
+*Date: 2026-11-17 (Reconciled 2026-11-30) | Status: AUTHORITATIVE SPEC (`PO-253-02: APPROVED FOR DESIGN AND TECHNICAL PLANNING`)*
+
+> [!NOTE]
+> **PO-253-02 Design Authority & Planning Direction (`SCR-302`, `2026-11-30`):** Because Figma Page 3 (`10:5`) does not include a `SCR-302` frame, this approved Markdown specification under `design/D5-learning-mode/` is the **authoritative design reference for `SCR-302`** until replacement Figma frames are explicitly reviewed and reconciled (`PO-253-02-D01`). Preferred hand-visualization planning direction is **Option A (`React + semantic multi-layer SVG anatomical hand rig + synchronized 65% virtual keyboard`)**; this approval covers design/planning only and does **not** authorize implementation.
 
 ---
 
@@ -32,8 +35,8 @@
 |   [⚡] Test       | Module 2: Upper Row Diagonal Reaches • Target Keys: [E] [I|
 |   [🎓] Learning   |                                                           |
 |        (ACTIVE)   | +-----------------------------+-------------------------+ |
-|   [🎯] Drills     | | LEFT COLUMN: 3D ANATOMICAL  | RIGHT COLUMN: ERGONOMIC | |
-|   [💻] Developer  | | HAND RIG VISUALIZATION      | THEORY & REACH RULES    | |
+|   [🎯] Drills     | | LEFT COLUMN: SVG ANATOMICAL | RIGHT COLUMN: ERGONOMIC | |
+|   [💻] Developer  | | HAND RIG + POSTURE INSET    | THEORY & REACH RULES    | |
 |   [🎮] Games      | | (540 × 420px)               | (540 × 420px)           | |
 |                   | |                             |                         | |
 | MASTERY           | | [ Realistic Human Hands ]   | • Target Key Anatomy:   | |
@@ -62,9 +65,10 @@
 
 ---
 
-## 3. Left Column: 3D Anatomical Hand Rig & Keyboard Visualization
+## 3. Left Column: SVG Anatomical Hand Rig, Side-Profile Posture & Keyboard Visualization
 
-- **Dimensions:** Width `540px`, Height `420px`, Background `#131B2E` (Dark) / `#FFFFFF` (Light), Border 1px `#1E293B` / `#E2E8F0`, Corner radius `12px`.
+- **Dimensions:** Width `540px`, Height `420px`, Background `#131B2E` (Dark Midnight Slate) / `#FFFFFF` (Light Daylight Studio), Border 1px `#1E293B` / `#E2E8F0`, Corner radius `12px`.
+- **Technical Planning Direction (`PO-253-02` Option A):** Implemented via native React + semantic multi-layer SVG hand anatomy synchronized with 65% keyboard coordinates and reach vectors (no Three.js, React Three Fiber, Rive/Lottie, or raster sprite sheets).
 - **Anatomy & Visual Execution:**
 
 ```
@@ -88,15 +92,19 @@
 In strict accordance with project design governance:
 - **No Cartoon Paws or Floating Blobs:** Hands are rendered with realistic human musculoskeletal proportions, showing natural knuckle joints, distinct phalanges, fingernails, and palm contours.
 - **Natural Curved Arches:** Fingers are not depicted flat or rigid; they display a natural relaxed curvature (the "relaxed tennis ball grip").
-- **Neutral Elevated Wrist Angle:** Forearms and wrists are shown elevated 10–15mm above the desk plane, demonstrating proper non-planted posture.
+- **Neutral Elevated Wrist Angle (`PO-253-02-D03`):** Forearms and wrists are illustrated aligned neutrally and floating slightly above the desk surface (visually conveying an illustrative offset such as ~`10–15mm` for ergonomic clarity only — **illustrative design cue, not a medically validated measurement**). A **compact SVG side-profile posture illustration** may accompany the primary top-down hand diagram in `SCR-302` to show neutral wrist alignment, appropriate elevation, and floating wrist posture without unnecessary animation and without replacing written ergonomic guidance.
 
-### 3.2 Dynamic Reaching Finger Highlight
+### 3.2 Dynamic Reaching Finger Highlight, Finger Zones & Multi-Key / Shift Chords
+- **Canonical Five-Color Finger-Zone Palette (`PO-253-02-D04`):** Resting finger zones across the virtual keyboard, hand rig, and lesson cues strictly reuse existing **D2 design tokens** (`Mint`, `Cream`, `Rose`, `Lavender`, `Slate`) calibrated for both **Midnight Slate** and **Daylight Studio** themes. No separate nine-tint finger palette may be introduced. Color must always be paired with non-color indicators (text labels such as `[ L-Mid ]` / `"Left Middle Finger"`, reach vectors, and homing markers).
 - In Lesson 09 (teaching `E` and `I`):
-  - **Left Middle Finger:** Highlighted in **Electric Sky Blue (`#38BDF8`)** with an illuminated gradient extending from the proximal knuckle to the fingertip.
+  - **Left Middle Finger:** Highlighted in **Electric Sky Blue (`#38BDF8` Dark / `#0284C7` Light)** with an illuminated gradient extending from the proximal knuckle to the fingertip alongside explicit finger-label text.
   - **Reach Vector:** A subtle glowing dashed vector arrow extends upward from the `D` home keycap to the `E` upper keycap, illustrating the exact diagonal trajectory.
   - **Right Middle Finger:** Identically highlighted with a vector extending upward from `K` to `I`.
-  - **All Other Digits:** Rendered in translucent pastel tones corresponding to their finger zone, remaining anchored on their respective home-row keycaps (`A`, `S`, `F`, `J`, `L`, `;`).
-  - **Homing Ridge Indicator:** A small luminous amber dot highlights the physical homing ridge on the index fingers (`F` and `J`).
+  - **All Other Digits:** Rendered in translucent D2 finger-zone tones (`Mint`, `Cream`, `Rose`, `Lavender`, `Slate`) remaining anchored on their home-row positions (`A`, `S`, `F`, `J`, `L`, `;`).
+  - **Homing Ridge Indicator:** Visual homing landmark markers highlight `F` and `J` anchor keys/index positions consistently with D2/D5 accessibility rules.
+- **Multi-Key Initial State & Module 4 Opposite-Hand `Shift` Chords (`PO-253-02-D05`):**
+  - For multi-key lessons, the **initial briefing state must correctly highlight all required target keys** from the lesson definition (`lessons-v1.json`) rather than omitting secondary targets.
+  - For Module 4 lessons **`MOD4_LES25` through `MOD4_LES32`**, uppercase letters and shifted symbols must highlight **both** the target key and the **correct opposite-hand `Shift` key** while explicitly identifying both responsible fingers (e.g., `L-Pinky (Shift)` + target digit), remaining strictly consistent with approved `lessons-v1.json` content.
 
 ---
 
@@ -145,8 +153,8 @@ A dedicated card displaying ergonomic posture best practices:
 ## 6. Accessibility & Motor Considerations (SCR-302)
 
 1. **Screen Reader Architecture:**
-   - The 3D hand diagram includes comprehensive descriptive text:
-     `<div role="img" aria-label="Anatomical diagram of hands on keyboard. Left middle finger is highlighted reaching from home key D to upper key E. Right middle finger reaches from K to I. Wrists are elevated.">`
+   - The SVG anatomical hand diagram includes comprehensive descriptive text:
+     `<div role="img" aria-label="Anatomical diagram of hands on keyboard. Left middle finger is highlighted reaching from home key D to upper key E. Right middle finger reaches from K to I. Wrists are neutrally aligned and floating above the surface.">`
 2. **Color-Blind Safe Highlighting:**
    - Active fingers are distinguished by high luminance contrast, animated trajectory arrows, and textual labels (`"Left Middle Finger"`), ensuring full clarity for users with red-green or blue-yellow color vision deficiencies.
 3. **Focus Sequencing:**

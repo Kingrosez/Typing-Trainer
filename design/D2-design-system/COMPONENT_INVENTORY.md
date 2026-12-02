@@ -130,7 +130,7 @@ This inventory documents all 32 foundational and specialized components engineer
 ### CMP-26: Keyboard Keycap Component
 - **Variants:** `Standard Alpha/Numeric` (42 × 42px), `Wide Modifier` (Shift, Enter, Tab), `Spacebar` (260 × 42px).
 - **States:** `Resting`, `Target Next Key` (Luminous pulse), `Actuated / Depressed` (y + 2px spring), `Home Row Anchor` (Tactile bump).
-- **Finger Colors:** Soft Mint (Index), Soft Cream (Middle), Soft Rose (Ring), Soft Lavender (Pinky).
+- **Finger Colors:** Canonical D2 5-color palette — Soft Mint (`#A7F3D0` / Light & Dark semantic tokens, Index), Soft Cream (Middle), Soft Rose (Ring), Soft Lavender (Pinky), Muted Slate (Thumbs), paired with non-color labels (`PO-253-02-D04`).
 
 ### CMP-27: Virtual Keyboard Layout Component
 - **Variants:** `QWERTY US 65%`, `QWERTY Full`, `Dvorak`, `Colemak`.

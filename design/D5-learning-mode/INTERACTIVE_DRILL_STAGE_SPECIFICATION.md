@@ -1,8 +1,11 @@
 # INTERACTIVE DRILL STAGE SPECIFICATION (SCR-303)
 **Typing Trainer — Windows Desktop Application**
 *Screen ID: SCR-303 | Route: /learning/lesson/:id/drill | Target Resolution: 1440 × 900*
-*Document Version: 1.0.0 | Stage: D5 Learning Mode Design*
-*Date: 2026-11-17 | Status: D5 DESIGN COMPLETE (AWAITING PRODUCT OWNER REVIEW)*
+*Document Version: 1.1.0 | Stage: D5 Learning Mode Design (PO-253-02 Reconciled 2026-11-30)*
+*Date: 2026-11-17 (Reconciled 2026-11-30) | Status: AUTHORITATIVE SPEC (`PO-253-02: APPROVED FOR DESIGN AND TECHNICAL PLANNING`)*
+
+> [!NOTE]
+> **PO-253-02 Design Authority (`SCR-303`, `2026-11-30`):** Because Figma Page 3 (`10:5`) does not include a `SCR-303` frame, this Markdown specification under `design/D5-learning-mode/` is the **authoritative design reference for `SCR-303`** until replacement Figma frames are explicitly reviewed and reconciled (`PO-253-02-D01`). Planning approval does not authorize implementation.
 
 ---
 
@@ -72,7 +75,7 @@ Every 5-minute lesson advances through a carefully sequenced 5-stage pedagogical
 Directly above the active target character, a compact floating hint pill displays the anatomical finger assignment:
 - Format: **`[ L-Mid ]`** (Left Middle Finger) or **`[ R-Ind ]`** (Right Index Finger).
 - Styling: Capsule pill, background `#1E293B`, text `#38BDF8` in `Inter Semi-Bold 11px`.
-- Motion: Glides horizontally alongside the active caret with zero latency.
+- Motion: Glides horizontally alongside the active caret (intended immediate UI sync; actual frame latency must be measured during authorized implementation rather than treated as pre-validated).
 - Toggleability: Can be toggled on/off instantly via **`F1`** or in application settings.
 
 ---
@@ -95,9 +98,18 @@ In accordance with touch-typing pedagogical theory:
 
 ---
 
-## 4. Pastel Mechanical Keyboard with Dynamic Reach Arcs
+## 4. Pastel Mechanical Keyboard, Reach Arcs & Optional Ghost Hand (`PO-253-02-D02`, `D04`, `D05`)
 
 Positioned below the typing canvas (`Height: 260px`, `Width: 920px`).
+
+- **Baseline Live-Drill Instructional Experience (`PO-253-02-D02`):**
+  1. Virtual 65% mechanical keyboard visualization (toggled via `F2`).
+  2. Correct target-key highlighting.
+  3. Canonical D2 five-color finger-zone highlighting (`Mint`, `Cream`, `Rose`, `Lavender`, `Slate`) across both Midnight Slate and Daylight Studio themes, paired with non-color visual indicators (homing bars on `F`/`J`, key outline/badge states, and floating `[ L-Mid ]` pills — never color alone, and **no separate nine-tint palette** per `PO-253-02-D04`).
+  4. Reach-arc visualization where required by the lesson.
+  5. Clear floating finger assignment indicators (`F1` toggle).
+- **Optional Ghost Hand SVG Rule:** A translucent Ghost Hand SVG overlay is **optional and must not be mandatory for the initial implementation**. Any Ghost Hand overlay added where justified by lesson spec must preserve instructional accuracy, avoid obscuring keyboard keys, and remain coordinate-synchronized with the virtual keyboard.
+- **Module 4 Opposite-Hand `Shift` Chords (`PO-253-02-D05`):** For lessons `MOD4_LES25` through `MOD4_LES32`, shifted targets highlight **both** the target key and the correct opposite-hand `Shift` key while identifying both responsible fingers.
 
 ### 4.1 Synchronized Dynamic Reach Arcs
 When an upper or lower row character is the active target:
