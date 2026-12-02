@@ -40,8 +40,8 @@ The Learning Mode journey spans four tightly integrated screens forming a contin
 ```
 
 1. **SCR-301: Curriculum Roadmap & Module Hub:** The macro view displaying the 4-module progression, overall touch-typing mastery percentage, 32 sequential lessons, earned stars, and current active lesson CTA.
-2. **SCR-302: Lesson Briefing & Ergonomic Finger Intro:** A dedicated preparation screen showing sitting posture, neutral wrist elevation, a realistic 3D anatomical hand illustration highlighting the target reaching finger, and tactile homing theory.
-3. **SCR-303: Interactive Lesson Drill Stage:** The live practice arena featuring instructional progressive n-grams (single keys $\rightarrow$ bigrams $\rightarrow$ real words), synchronized pastel keyboard with active reach arcs, real-time error remediation, and forgiving multi-word backspacing.
+2. **SCR-302: Lesson Briefing & Ergonomic Finger Intro:** A dedicated preparation screen showing sitting posture, neutral wrist elevation, a realistic semantic SVG anatomical hand visualization (+ optional compact side-profile posture SVG per `PO-253-02-D03`) highlighting all required target keys (`PO-253-02-D05`), opposite-hand `Shift` coordination in Module 4, and tactile homing theory.
+3. **SCR-303: Interactive Lesson Drill Stage:** The live practice arena featuring instructional progressive n-grams (single keys $\rightarrow$ bigrams $\rightarrow$ real words), synchronized pastel keyboard (`Mint`, `Cream`, `Rose`, `Lavender`, `Slate` per `PO-253-02-D04`) with active reach arcs and floating finger pills (Ghost Hand SVG optional and non-mandatory per `PO-253-02-D02`), real-time error remediation, and forgiving multi-word backspacing.
 4. **SCR-304: Module Mastery Assessment:** The capstone evaluation testing comprehensive retention of all keys taught in the module, enforcing a $\ge 95\%$ accuracy passing threshold to award certification stars and unlock the subsequent module.
 
 ---
@@ -89,7 +89,7 @@ All D5 deliverables strictly comply with the approved project baseline:
 | **Monospace Typography** | `JetBrains Mono` for typing content & HUD | Monospace character grid aligns perfectly with finger reach visualizers. |
 | **Interface Typography** | `Inter` for headers, labels, and theory | High readability across desktop resolutions. |
 | **Hand Representation** | Realistic Human Anatomy | Anatomically accurate hands (defined metacarpals, phalanges, fingernails, neutral wrist) rather than abstract geometric blobs or childish cartoon paws. |
-| **Keyboard Visual** | 65% ANSI Pastel Mechanical Keyboard | DSA uniform profile keycaps, PBT texture, homing ridges on `F` and `J`. |
+| **Keyboard Visual** | 65% ANSI Pastel Mechanical Keyboard | DSA uniform profile keycaps, PBT texture, homing ridges on `F` and `J`, canonical D2 5-color finger zones (`Mint`, `Cream`, `Rose`, `Lavender`, `Slate`), non-color indicators (`PO-253-02-D04`). |
 | **Data Privacy** | Single-user, local-first | Progress saved strictly to local SQLite database; no telemetry. |
 
 ---
@@ -111,7 +111,7 @@ All D5 deliverables strictly comply with the approved project baseline:
 |   [🎯] Drills     |                                                           |
 |   [💻] Developer  | [SCR-302: LESSON BRIEFING VIEW - PRE-DRILL]               |
 |   [🎮] Games      | - Target Key Badges: [ E ] and [ I ] (Upper Reaches)      |
-| MASTERY           | - 3D Anatomical Hand Model highlighting Middle Fingers    |
+| MASTERY           | - SVG Anatomical Hand Model + Optional Side Posture Inset |
 |   [📈] Analytics  | - Ergonomic Posture & Reach Theory Callouts               |
 |   [🏆] Trophies   | - Action: [ Start Interactive Drill (Space / Enter) → ]   |
 |   [⚙] Settings    |                                                           |
@@ -128,7 +128,7 @@ All D5 deliverables strictly comply with the approved project baseline:
 |                   | - Next Module Unlock Badge (+150 XP Awarded)              |
 |                   | - Actions: [ Begin Module 3 → ]  •  [ Review Roadmap ]    |
 +-------------------+-----------------------------------------------------------+
-| STATUS BAR: [Enter] Continue | [Esc] Pause | [F2] Toggle Hands | Latency: 0ms|
+| STATUS BAR: [Enter] Continue | [Esc] Pause | [F2] Toggle Keyboard | Latency: 0ms|
 +-------------------------------------------------------------------------------+
 ```
 
@@ -148,10 +148,10 @@ All D5 deliverables strictly comply with the approved project baseline:
 
 ---
 
-## 7. Figma Deliverables Reference
+## 7. Figma Deliverables & `PO-253-02` Design Authority Reconciliation (`2026-11-30`)
 
-In compliance with the Starter Plan page architecture:
-- **Figma File:** `https://www.figma.com/design/LvHRp11TZikdxNFeZvapO0`
-- **Page 3: `🖥 03. Desktop Flows & Screen Templates`**
-  - **Node ID `5:2`:** `04. Screen — Touch-Typing Curriculum & Learning Mode (1440x900)` (`SCR-301`)
-  - Additional sub-flow templates for `SCR-302`, `SCR-303`, and `SCR-304` are specified with exact coordinate geometries, Auto-Layout constraints, and token mappings in the subsequent specification files.
+In compliance with `PO-253-02-D01`, `PO-253-02-D06`, and Starter Plan page boundaries:
+- **Figma File:** `https://www.figma.com/design/LvHRp11TZikdxNFeZvapO0` (`Page 3: 🖥 03. Desktop Flows & Screen Templates`)
+  - **Node ID `5:2`:** `04. Screen — Learning Mode (1440x900)` is an early 3-column × 4-card (`12`-card) `SCR-301` visual prototype only. Per **`PO-253-02-D06`**, [`CURRICULUM_ROADMAP_SPECIFICATION.md`](CURRICULUM_ROADMAP_SPECIFICATION.md) and `lessons-v1.json` (**4 modules × 8 lessons = 32 lessons**) are the authoritative `SCR-301` specification.
+  - Because `SCR-302`, `SCR-303`, and `SCR-304` do not exist as live Figma frames on Page `10:5`, the approved Markdown specifications under `design/D5-learning-mode/` are the **authoritative design references** for `SCR-302`–`SCR-304` until replacement Figma frames are explicitly reviewed and reconciled (**`PO-253-02-D01`**).
+  - **Preferred Technical Planning Direction (`PO-253-02` Option A — `APPROVED FOR DESIGN AND TECHNICAL PLANNING`):** React + semantic multi-layer SVG anatomical hand visualization synchronized with the `VirtualKeyboard` (no Three.js/R3F/Rive/Lottie/sprite sheets; no implementation authorized yet).

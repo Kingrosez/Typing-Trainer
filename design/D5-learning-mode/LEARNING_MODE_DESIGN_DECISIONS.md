@@ -15,9 +15,9 @@
 
 ---
 
-### Decision 02: Realistic 3D Human Hand Anatomy vs. Abstract Blobs
-- **Context:** Deciding how hands should be illustrated in briefings (`SCR-302`) and drill guidance (`SCR-303`).
-- **Decision:** Use **anatomically accurate human hands** (defined metacarpals, knuckles, natural C-curve finger arches, neutral elevated wrists, fingernails) rendered in stylized WebGL 3D / vector format.
+### Decision 02: Realistic Human Hand Anatomy via Semantic SVG (`PO-253-02` Option A Reconciled)
+- **Context:** Deciding how hands should be illustrated in briefings (`SCR-302`), optional guidance, and hover mini-diagrams (`SCR-304`).
+- **Decision:** Use **anatomically accurate human hands** (defined metacarpals, knuckles, natural C-curve finger arches, neutral floating wrists, fingernails) rendered via **React + semantic multi-layer SVG** (`PO-253-02` Option A, **`APPROVED FOR DESIGN AND TECHNICAL PLANNING`** `2026-11-30`), paired with an optional compact **SVG side-profile posture illustration** in `SCR-302` (`PO-253-02-D03`) and the **canonical D2 five-color finger-zone palette** (`Mint`, `Cream`, `Rose`, `Lavender`, `Slate` across Midnight Slate & Daylight Studio with non-color indicators per `PO-253-02-D04`). WebGL/Three.js, React Three Fiber, Rive/Lottie, and raster sprite sheets are excluded; runtime implementation remains unstarted until separately authorized.
 - **Rationale:** Touch typing is a physical discipline grounded in natural hand ergonomics. Abstract geometric blobs, cartoon paws, or flat hands fail to communicate proper wrist alignment and relaxed finger curvature. Realistic anatomy establishes an adult, professional learning ambiance while modeling neutral wrist alignment and comfortable posture.
 
 ---
@@ -52,9 +52,9 @@
 
 ---
 
-### Decision 07: Non-Mandatory Visual Aids & Accessibility Parity
-- **Context:** Ensuring students with visual impairments or motor sensitivities can complete the curriculum without barriers.
-- **Decision:** Both the 3D hand rig and pastel mechanical keyboard visualizers are **strictly optional** (toggleable via `F2` or settings). Reduced-motion mode replaces fluid animations with instantaneous line swaps and step-wise cursors. 100% of the curriculum is operable via keyboard alone.
+### Decision 07: Non-Mandatory Visual Aids, Drill Baseline & Accessibility Parity (`PO-253-02-D02` Reconciled)
+- **Context:** Ensuring students with visual impairments or motor sensitivities can complete the curriculum without barriers while keeping live drills clutter-free.
+- **Decision:** The `SCR-303` live drill baseline includes virtual keyboard visualization (`F2` toggle), target-key highlighting, D2 finger-zone highlighting, reach-arc visualization where required by lesson, and clear finger assignment indicators (`F1` toggle); **Ghost Hand SVG overlay is optional and not mandatory for initial implementation**. `SCR-304` retains the mini-hand hover confirmation on heatmap keys. All visualizers are **strictly optional**; reduced-motion mode converts animated reach arcs into static indicators; and 100% of the curriculum is operable via keyboard alone (`WCAG 2.2 AA`).
 - **Rationale:** Full compliance with WCAG 2.2 AA; educational tools must adapt to the user's sensory needs.
 
 ---
@@ -75,9 +75,11 @@
 
 ---
 
-### Decision 10: Acceptance of Figma Starter Plan 3-Page Architecture
-- **Context:** Respecting platform boundaries of the authenticated Figma workspace.
-- **Decision:** Master screen templates are anchored on Page 3 (`🖥 03. Desktop Flows & Screen Templates`) under Node `5:2` (`SCR-301`), referencing master components on Page 1 and Page 2.
+### Decision 10: Figma Starter Plan Boundaries & Markdown Specification Authority (`PO-253-02-D01` & `D06` Reconciled)
+- **Context:** Live Figma inspection (`2026-11-30`) confirmed Figma Page 3 (`10:5`) contains only a 3-column × 4-card prototype (`5:2`) for `SCR-301` and omits `SCR-302`–`SCR-304` and hand assets.
+- **Decision:**
+  1. Per **`PO-253-02-D06`**, [`CURRICULUM_ROADMAP_SPECIFICATION.md`](CURRICULUM_ROADMAP_SPECIFICATION.md) and `lessons-v1.json` (**4 modules × 8 lessons = 32 lessons**) govern `SCR-301`, overriding the 3×4 Figma prototype layout without changing IDs, prerequisites, XP, star thresholds, or progression rules.
+  2. Per **`PO-253-02-D01`**, existing approved Markdown specifications under `design/D5-learning-mode/` are the **authoritative design references for `SCR-302`, `SCR-303`, and `SCR-304`** until replacement Figma frames are explicitly reviewed and reconciled. Missing or incomplete Figma artwork does not authorize inventing new UI.
 - **Rationale:** Full visual source of truth delivered within platform constraints.
 
 ---

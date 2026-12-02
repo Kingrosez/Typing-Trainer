@@ -36,7 +36,7 @@ Typing Trainer supports Windows desktop displays from compact 720p laptops to mu
 | **1280 × 720 (720p HD)** | Minimum supported desktop resolution | • Sidebar defaults to collapsed **Icon Rail (68px)**.<br>• Central stage width shrinks to **880px**.<br>• **SCR-301:** 8-lesson grid switches to 2 columns × 4 rows.<br>• **SCR-302:** Hand rig and briefing stack vertically with smooth scroll.<br>• **SCR-303:** Keyboard visualizer collapses automatically; text size scales to **24px**.<br>• **SCR-304:** Scorecard stacks vertically. |
 | **1440 × 900 (Baseline)** | Default launch resolution | • Sidebar expanded to **240px**.<br>• Central stage at full **1100px** centered.<br>• **SCR-301:** 4 columns × 2 rows lesson grid.<br>• **SCR-302:** Side-by-side dual columns (540px + 540px) fit without scrolling.<br>• **SCR-303:** Text canvas + 65% mechanical keyboard visualizer fit within 900px height.<br>• Text size: standard **28px** `JetBrains Mono`. |
 | **1920 × 1080 (1080p FHD)**| Standard desktop display | • Central stage maintained at **1100px** (`mx-auto`) to eliminate excessive eye travel.<br>• Optical side gutters expand gracefully (`px-12`).<br>• Visual breathing room creates a serene, focused learning environment. |
-| **2560 × 1440 (2K / QHD)** | High-DPI workstation monitor | • Windows High-DPI display scaling (125%, 150%) rendered with crisp subpixel typography.<br>• Stage centered at 1100px; 3D hand rig renders in full high-definition WebGL textures. |
+| **2560 × 1440 (2K / QHD)** | High-DPI workstation monitor | • Windows High-DPI display scaling (125%, 150%) rendered with crisp subpixel typography.<br>• Stage centered at 1100px; semantic SVG anatomical hand visualization and optional compact side-profile posture SVG (`PO-253-02` Option A / D03) scale cleanly at arbitrary DPI without WebGL textures. |
 
 ---
 
@@ -60,7 +60,7 @@ Total Vertical Height: ~630px (Zero vertical scroll on 900p)
 [Space: 12px (space-3)]
 [Lesson Title & Target Keys Badge] (Height: 48px)
 [Space: 20px (space-5)]
-[Dual Pedagogical Stage: 540px Hand Rig + 540px Theory] (Height: 420px)
+[Dual Pedagogical Stage: 540px SVG Hand Rig + Optional Side Posture Inset + 540px Theory] (Height: 420px)
 [Space: 20px (space-5)]
 [Bottom Action Bar & Primary CTA] (Height: 60px)
 Total Vertical Height: ~612px (Fits cleanly within 900p viewport)

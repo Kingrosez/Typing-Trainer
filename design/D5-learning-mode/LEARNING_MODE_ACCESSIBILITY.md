@@ -50,8 +50,8 @@ All four Learning Mode screens (`SCR-301`, `SCR-302`, `SCR-303`, `SCR-304`) are 
 ## 3. Color-Blind Safety & Non-Color Signifiers (WCAG 1.4.1)
 
 In strict compliance with WCAG Guideline 1.4.1 (Use of Color), color is never the exclusive means of communicating educational guidance:
-1. **Finger Assignment Guidance:**
-   - Color highlight on hands and keyboard is **always accompanied by an explicit text label**: e.g. `[ L-Mid ]` (Left Middle) or `[ R-Ind ]` (Right Index).
+1. **Finger Assignment Guidance (`PO-253-02-D04`):**
+   - Resting finger zones follow the D2 canonical 5-color palette (`Mint`, `Cream`, `Rose`, `Lavender`, `Slate`) across Midnight Slate and Daylight Studio themes, and color highlight on hands and keyboard is **always accompanied by explicit non-color signifiers**: finger text labels (e.g. `[ L-Mid ]` or `[ R-Ind ]`), shape/border indicators, and homing landmarks.
    - Dynamic reach trajectory lines provide directional shape cues independently of hue.
 2. **Incorrect Keystrokes:**
    - Coral red characters are accompanied by a **2px wavy underline** (`text-decoration: underline wavy 2px`).
@@ -85,8 +85,8 @@ When `prefers-reduced-motion` is detected in Windows display settings:
 2. **Caret Spring Physics:** 50ms transform glide is disabled (`transition: none`), reverting to instantaneous character stepping.
 3. **3-Line Auto-Scroll:** 180ms vertical scroll is replaced with instantaneous line swaps.
 4. **Star Shimmer & Trophy Glows:** Disabled completely.
-5. **Non-Mandatory Visual Guidance:**
-   - The mechanical keyboard and 3D hand visualizers are **strictly optional**. Typists can collapse them via **`F2`** or settings with zero impact on lesson evaluation.
+5. **Non-Mandatory Visual Guidance (`PO-253-02-D02` / Option A):**
+   - The mechanical keyboard and SVG anatomical hand visualizers (including optional Ghost Hand / side-profile posture SVGs) are **strictly optional**. Typists can collapse drill visuals via **`F2`** or settings with zero impact on lesson evaluation.
    - The entire educational curriculum is 100% operable via keyboard alone.
 
 ---

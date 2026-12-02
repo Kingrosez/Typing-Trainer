@@ -41,10 +41,10 @@ Learning Mode implements **10 distinct operational states** across its 4 screens
 
 ### State 03: Lesson Briefing Armed State (`SCR-302`)
 - **Condition:** User enters a lesson briefing before launching the interactive drill.
-- **Visual Presentation:**
-  - 3D Anatomical Hand Rig displays the neutral elevated wrist posture and highlights the active reaching digits in Sky Blue (`#38BDF8`).
-  - Dynamic trajectory reach vectors indicate the exact diagonal travel from the home row to the target keys.
-  - Ergonomic checklist is verified; primary focus is placed on the `"Begin Interactive Practice (Space / Enter)"` button.
+- **Visual Presentation (`PO-253-02-D01`, `D03`, `D04`, `D05` Reconciled):**
+  - Semantic SVG anatomical hand visualization (`Option A` design direction) displays neutral wrist alignment and floating posture (with optional compact SVG side-profile posture illustration) and highlights **all required target keys and active reaching digits** in the initial briefing state using the canonical D2 5-color palette (`Mint`, `Cream`, `Rose`, `Lavender`, `Slate`) + active `#38BDF8`/`#0284C7` highlight paired with non-color text labels.
+  - For Module 4 (`MOD4_LES25`–`32`), shifted target briefings highlight **both** the target key and the **opposite-hand `Shift` key** with responsible finger identification.
+  - Dynamic trajectory reach vectors indicate the diagonal travel from home row to target keys; primary focus rests on `"Begin Interactive Practice (Space / Enter)"`.
 
 ---
 

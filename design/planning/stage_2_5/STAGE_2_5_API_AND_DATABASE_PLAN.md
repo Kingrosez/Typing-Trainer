@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS key_telemetry (
 CREATE INDEX IF NOT EXISTS idx_key_telemetry_key_date ON key_telemetry(key_char, recorded_at);
 CREATE INDEX IF NOT EXISTS idx_key_telemetry_session ON key_telemetry(session_id);
 ```
-Entity [KeyTelemetryEntity.java](file:///d:/Windows%20app/Typing%20Trainer/backend/src/main/java/com/typingtrainer/telemetry/entity/KeyTelemetryEntity.java) and repository [KeyTelemetryRepository.java](file:///d:/Windows%20app/Typing%20Trainer/backend/src/main/java/com/typingtrainer/telemetry/repository/KeyTelemetryRepository.java) already exist.
+Entity [`KeyTelemetryEntity.java`](../../../backend/src/main/java/com/typingtrainer/telemetry/entity/KeyTelemetryEntity.java) and repository `backend/src/main/java/com/typingtrainer/telemetry/repository/KeyTelemetryRepository.java` *(modified outside this planning commit scope)* already exist.
 
 **Architectural Invariant:**
 - **Flyway V3 MUST NOT attempt to create or alter `key_telemetry`.**
@@ -80,41 +80,79 @@ flowchart LR
 
 ---
 
-### 2.3 Telemetry Metric Preservation, Unicode Support & 100-Key Boundary Invariant (Issue 1)
+### 2.3 Telemetry Metric Preservation, Input Taxonomy & 100-Key Boundary Invariant (Issue 1, D-01, D-02)
 
-1. **Keyboard Character Spaces & Unicode Reality:**
-   - On a standard US QWERTY layout, standard practice texts span up to 95 printable ASCII characters plus Enter (`\n`), Space (`" "`), and Tab (`\t`).
-   - However, modern desktop typists utilize international keyboard layouts (e.g. German QWERTZ with `ä`, `ö`, `ü`, `ß`; French AZERTY with `é`, `è`, `ç`, `à`, `ù`; Nordic layouts; Spanish with `ñ`, `¿`, `¡`) or type code/text with typographic symbols (`—`, `”`, `«`, `€`, `£`, `→`). A lengthy session across international or multi-language texts can produce varied Unicode characters.
-   - To prevent unbounded payload sizes and SQLite performance degradation, the maximum batch limit is **strictly set to 100 unique key summaries per session**.
-2. **Zero Silent Truncation Invariant:**
-   - Under no circumstances will the frontend or backend silently truncate key telemetry (e.g., dropping the 101st key onwards). Silent truncation corrupts diagnostic sample integrity and skews error rates.
-   - Any backend request with $> 100$ telemetry summaries is **strictly rejected** with `400 Bad Request`.
-3. **Backend Validation & Rejection Rules:**
-   - DTO annotation: `@Size(max = 100, message = "Key telemetry batch cannot exceed 100 unique keys")` on `List<KeyTelemetryDto> keyTelemetry`.
-   - Each `KeyTelemetryDto` requires:
-     - `keyChar`: `@NotBlank @Size(max = 10)` supporting multi-byte UTF-8 representations (e.g., `"ä"`, `"€"`, or named tokens `"Space"`, `"Enter"`).
-     - `opportunities`: `@Min(value = 0)`.
-     - `errors`: `@Min(value = 0)`.
-     - `totalLatencyMs`: `@Min(value = 0)`.
-   - **Duplicate Key Rejection:** The backend validates that all `keyChar` values in the list are distinct. If duplicates exist (e.g. two entries for `"e"`), the request is rejected with `400 Bad Request` ("Duplicate key telemetry entries detected").
-   - **Rejection Response Structure:**
-     ```json
-     {
-       "status": 400,
-       "error": "Bad Request",
-       "message": "Key telemetry batch cannot exceed 100 unique keys",
-       "validationErrors": [
-         "keyTelemetry: Key telemetry batch cannot exceed 100 unique keys"
-       ]
-     }
-     ```
-4. **Client-Side Buffer & Overflow Handling:**
-   - The frontend typing engine buffers character occurrences during active typing.
-   - If an edge-case practice text generates $> 100$ unique keys:
-     - The telemetry collector flags `telemetryOverflow = true`.
-     - Rather than transmitting an oversized payload (which fails validation) or silently dropping keys (which corrupts D6 diagnostics), the client **omits the `keyTelemetry` array** (`null` or empty `[]`) from the session submission payload.
-     - The core session metrics (Gross WPM, Net WPM, Accuracy, Duration, Passage, XP) are submitted and persisted successfully, ensuring user progress and personal bests are preserved while diagnostic integrity remains uncompromised.
-     - A non-intrusive diagnostic log is recorded on the client.
+1. **Character Input Taxonomy & Standard Supported Set (D-01):**
+   - **Printable ASCII Character Set:** Standard US QWERTY practice passages span exactly **95 printable ASCII characters**, corresponding to ASCII code points 32 through 126 inclusive:
+     - Space (`" "`, ASCII 32)
+     - Uppercase letters `A`–`Z` (ASCII 65–90, 26 characters)
+     - Lowercase letters `a`–`z` (ASCII 97–122, 26 characters)
+     - Digits `0`–`9` (ASCII 48–57, 10 characters)
+     - Punctuation and symbols (32 characters: `!`, `"`, `#`, `$`, `%`, `&`, `'`, `(`, `)`, `*`, `+`, `,`, `-`, `.`, `/`, `:`, `;`, `<`, `=`, `>`, `?`, `@`, `[`, `\`, `]`, `^`, `_`, `` ` ``, `{`, `|`, `}`, `~`)
+     - *Total Printable ASCII:* $1 + 26 + 26 + 10 + 32 = \mathbf{95\text{ characters}}$ (including Space).
+   - **Supported Control Inputs:** In addition to printable ASCII, the typing engine supports two whitespace control inputs:
+     - Enter (`\n`, ASCII 10): advances lines and triggers auto-indentation in Developer Mode.
+     - Tab (`\t`, ASCII 9): advances indentation without loss of focus.
+   - **Total Standard Supported Inputs:** $95\text{ printable characters} + 2\text{ control inputs} = \mathbf{97\text{ standard supported inputs}}$.
+
+2. **Telemetry Batch Boundary & Technical Payload Limits (D-01, Issue 2):**
+   - The telemetry submission payload enforces a strict limit of **100 unique key summaries per session**.
+   - **Disambiguation of the 100-Key Ceiling:**
+     - The 100-key limit is a **bounded technical payload limit**, NOT a guarantee of comprehensive international keyboard support.
+     - The three additional slots beyond the 97 standard inputs ($100 - 97 = 3$) **do not** accommodate complete international keyboard layouts: German QWERTZ requires at least 4 additional characters (`ä`, `ö`, `ü`, `ß`); French AZERTY requires at least 9 additional characters (`é`, `è`, `ç`, `à`, `ù`, `œ`, `æ`, `«`, `»`); Spanish requires at least 9 additional characters (`ñ`, `á`, `é`, `í`, `ó`, `ú`, `ü`, `¿`, `¡`).
+     - **International Keyboard Scope Statement (D-01):** Stage 2.5 baseline is strictly standard US QWERTY. Comprehensive international keyboard layout reach mapping and expanded character sets are explicitly outside the Stage 2.5 scope and deferred to a future phase.
+   - **Distinguishing Input Layers:**
+     1. *Typing-Engine Input Handling:* The webview DOM `KeyboardEvent` handles any valid UTF-8 string delivered by `e.key`.
+     2. *Supported Stage 2.5 Practice Input:* The approved practice texts strictly utilize the 97 standard US QWERTY inputs.
+     3. *Telemetry Aggregation & Persistence:* Per-key summaries are aggregated in `key_telemetry`, capped strictly at 100 distinct character records per session.
+   - **Database Insertion Complexity & Bounded Ingestion (Issue 2):**
+     - Capping the batch at $N \le 100$ unique keys does **not** make the database insertion $O(1)$. 
+     - For a table with $M$ existing rows and $K=3$ B-Tree indexes (primary key, `idx_key_telemetry_key_date`, `idx_key_telemetry_session`), the insertion complexity is $\mathbf{O(N \cdot K \log M)}$.
+     - Executing the batch inside a single `@Transactional` boundary wraps the batch within a single atomic SQLite transaction. Under WAL mode (`PRAGMA journal_mode=WAL`), writes append frames to the write-ahead log without blocking concurrent readers; under `PRAGMA synchronous=NORMAL`, transaction commits write frames to the WAL without issuing a synchronous disk `fsync` on every individual commit (deferring disk sync to WAL checkpointing), ensuring predictable commit latency ($p95 < 25\text{ ms}$, average $< 15\text{ ms}$) on local storage while maintaining ACID integrity.
+
+3. **Input Handling Specifications Across Character Categories (D-01, D-02):**
+   - **Standard Printable ASCII Inputs (95 characters, codes 32–126 including space):** Handled directly by `keystrokeClassifier.ts` as printable character events. Evaluated against target text, incrementing $N_{\text{total}}$ and either $N_{\text{correct}}$ or $N_{\text{incorrect}}$. Tokenized in telemetry with their exact character string (e.g., `"a"`, `"B"`, `"1"`, `";"`, and `"Space"` for ASCII 32).
+   - **Enter and Tab Control Inputs:**
+     - Enter (`\n`, ASCII 10): Captured as a single whitespace input event ($N_{\text{total}} += 1$). In Developer Mode, it automatically advances the caret across leading indentation spaces via Smart Auto-Advance. Tokenized in telemetry as `"Enter"`.
+     - Tab (`\t`, ASCII 9): Intercepted with `e.preventDefault()` to prevent focus loss from the typing surface. In manual mode it inserts 4 spaces ($N_{\text{total}} += 4$); in Smart Auto-Advance mode it advances 1 block indent level. Tokenized in telemetry as `"Tab"`.
+   - **Unicode Input:**
+     - Non-composition Unicode characters typed on physical keys deliver valid single-character `e.key` values.
+     - Stored in multi-byte UTF-8 representations (`@Size(max = 10)` in `KeyTelemetryDto.keyChar`).
+     - Each distinct Unicode character consumes 1 unique slot in the telemetry summary up to the 100-key limit.
+   - **IME (Input Method Editor) Input Suppression (D-02):**
+     - The Stage 2.5 typing engine suppresses intermediate IME composition events.
+     - While `e.isComposing === true`, keystrokes are ignored by the typing engine.
+     - Intermediate composition keystrokes **do not** increment $N_{\text{total}}$, **do not** count as opportunities or errors, and **are not** recorded in telemetry.
+     - No composition candidate tracking and no CJK ideograph reach mapping is implemented. Full multi-stage IME support remains outside the approved Stage 2.5 scope.
+   - **Unsupported or Non-Standard Input:**
+     - Modifier keys (`Shift`, `Control`, `Alt`, `Meta`, `CapsLock`, `Fn`) and navigation keys (`ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Home`, `End`, `PageUp`, `PageDown`, `Delete`): Explicitly segregated by `keystrokeClassifier.ts`. They generate 0 character increments ($N_{\text{total}}$ unchanged), 0 errors, and are strictly excluded from the telemetry buffer.
+     - Dead keys and unmapped virtual keys: Ignored by the classifier.
+     - Non-printable control characters (ASCII 0–8, 11–31, 127): Filtered out; they do not increment $N_{\text{total}}$ and are not recorded in telemetry.
+
+4. **Zero Silent Truncation Invariant & Overflow Fallback:**
+   - **Zero Silent Truncation:** Under no circumstances will the frontend or backend silently drop keys (e.g. discarding the 101st key onwards). Silent truncation skews error percentages, pollutes opportunity counts, and corrupts D6 diagnostic validity.
+   - **Backend Rejection Rule:** Any submission containing $> 100$ telemetry summaries is **strictly rejected with HTTP 400 Bad Request** (`VALIDATION_ERROR`):
+     - DTO annotation: `@Size(max = 100, message = "Key telemetry batch cannot exceed 100 unique keys")` on `List<KeyTelemetryDto> keyTelemetry`.
+     - Each `KeyTelemetryDto` requires `@NotBlank @Size(max = 10) String keyChar`, `@Min(0) int opportunities`, `@Min(0) int errors`, `@Min(0) long totalLatencyMs`.
+     - Duplicate Key Rejection: If duplicate `keyChar` entries exist, the backend strictly rejects with HTTP 400 Bad Request ("Duplicate key telemetry entries detected").
+     - Rejection Response Structure:
+       ```json
+       {
+         "status": 400,
+         "error": "Bad Request",
+         "message": "Key telemetry batch cannot exceed 100 unique keys",
+         "validationErrors": [
+           "keyTelemetry: Key telemetry batch cannot exceed 100 unique keys"
+         ]
+       }
+       ```
+   - **Client-Side Overflow Fallback:**
+     - If an edge-case practice passage generates $> 100$ unique keys in a single session:
+       - The telemetry collector flags `telemetryOverflow = true`.
+       - Rather than transmitting an oversized payload (which fails validation) or silently dropping keys (which corrupts D6 diagnostics), the client **omits the `keyTelemetry` array** (`null` or empty `[]`) from the session submission payload.
+       - The core session metrics (Gross WPM, Net WPM, Accuracy, Duration, Passage, XP) are submitted and persisted successfully, ensuring user progress and personal bests are preserved while diagnostic integrity remains uncompromised.
+       - A non-intrusive diagnostic log is recorded on the client.
+
 5. **D6 Minimum-Opportunity Invariant Preserved:**
    - In `RecommendationService.java`, the invariant `MIN_OPPORTUNITIES = 20` per key across the rolling 14-day window is strictly maintained.
    - Rejecting oversized or malformed payloads guarantees that opportunity distributions are not polluted by invalid batch data.
