@@ -65,14 +65,14 @@ The user selects from 4 standardized duration presets or defines a custom durati
 
 | Duration Option | Duration (Seconds) | Benchmark Status | Intended Training Purpose |
 |---|---|---|---|
-| **15s Sprint** | 15.0s | Unofficial Sprint | High-burst speed warm-up; rapid finger activation. |
+| **15s Sprint** | 15.0s | **Official 15s Sprint PB (`best15sWpm`)** | High-burst speed burst; eligible for official 15s Sprint Personal Best records ($\ge 95\%$ accuracy, standard corpus, no pause limit per `PO-253-07` Option B). |
 | **30s Short** | 30.0s | Standard Short | Quick skill check; rhythm and cadence drill. |
-| **60s Standard** | 60.0s | **Official PB Benchmark** | The universal international touch-typing standard; eligible for official Personal Best records. |
+| **60s Standard** | 60.0s | **Official 60s PB Benchmark (`best60sWpm`)** | The universal international touch-typing standard; eligible for official 60s Personal Best records ($\ge 95\%$ accuracy, standard corpus, $\le 2$ pauses, $\le 60\text{s}$ paused). |
 | **120s Endurance**| 120.0s | Endurance Benchmark | Stamina building; finger fatigue resistance and error drift evaluation. |
 | **Custom Duration**| 10s to 300s | Custom Practice | Specialized practice sessions; configured via numeric input stepper. |
 
 - **Default Selection:** **60s Standard** (highlighted with an illuminated blue border and badge).
-- **Official PB Eligibility Notice:** When 60s is selected, an amber trophy icon appears: `"🏆 Eligible for official All-Time Personal Best records (requires ≥ 95% accuracy)"`.
+- **Official PB Eligibility Notice:** When an official benchmark category is configured with an approved standard corpus (`Common Words` or `Quotes`), an amber trophy badge appears identifying either **`Official PB (15s Sprint • ≥95% Acc • No Pause Limit)`** (`best15sWpm`) or **`Official PB (60s Standard • ≥95% Acc • ≤2 Pauses)`** (`best60sWpm`).
 
 ---
 

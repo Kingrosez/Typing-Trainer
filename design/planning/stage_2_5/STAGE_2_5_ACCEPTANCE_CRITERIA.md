@@ -149,8 +149,8 @@ The following four architectural decisions are formally recorded as **APPROVED P
   - Real-time cadence audio/visual metronome cue.
   - Evaluates star ratings upon completion: 1 Star ($\ge 90\%$), 2 Stars ($\ge 95\%$), 3 Stars ($\ge 98\%$).
   - Submitting completion updates `learning_progress` and unlocks next sequential lesson.
-- [ ] **SCR-304 Module Capstone Assessment:**
-  - Comprehensive assessment requiring $\ge 95\%$ accuracy to graduate module and unlock subsequent module.
+- [ ] **SCR-304 Module Capstone Assessment (`M4-PO-06` Reconciled):**
+  - Comprehensive assessment requiring **$\ge 2\text{ Stars}$ ($\ge 95.0\%$ accuracy AND speed $\ge WPM_{target}$)** to pass/complete (`is_completed = true`, `capstonePassed = true`) and graduate/unlock subsequent module (1-star attempts stay `is_completed = false`).
 
 ---
 

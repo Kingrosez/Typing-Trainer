@@ -144,12 +144,14 @@
 
 ## 4. Gamification & Personal Best Integrity
 
-### 4.1 Strict Personal Best Eligibility Criteria
-To ensure personal records remain meaningful and uncorrupted:
-1. **Benchmark Duration:** Must be an official **60-Second Standard Benchmark** test.
-2. **Standard Corpus:** Must use standard system corpora (Common English Words or Sentences); custom text or short sprints are ineligible for All-Time PB records.
-3. **Accuracy Gate ($\ge 95.0\%$):** Tests with $< 95.0\%$ accuracy are recorded in session history, but are **strictly ineligible for All-Time Personal Best records**.
-4. **Pause Limits:** A maximum of **2 pause events** and **$\le 60\text{ seconds}$ total cumulative pause duration** is allowed. Any test exceeding these limits is marked `pbEligible: false`.
+### 4.1 Strict Personal Best Eligibility Criteria (Updated per PO-253-07 Option B)
+To ensure personal records remain meaningful and uncorrupted while preserving separate categories:
+1. **Benchmark Duration & Category Separation:** Must be either **15-Second Sprint** (`best15sWpm`) or **60-Second Standard** (`best60sWpm`). Qualifying Sprint sessions update only `best15sWpm`, and qualifying Standard sessions update only `best60sWpm`. Non-15/60 durations (`30s`, `120s`, custom) are ineligible.
+2. **Standard Corpus & Mode:** Must run in **`TYPING_TEST`** mode using approved system standard corpora (`Common Words`, `Quotes`, `Sentences`, `Standard`). `CODE`, `CUSTOM`, `LEARNING_MODE`, `DEVELOPER_MODE`, and unapproved corpora are strictly ineligible.
+3. **Accuracy Gate ($\ge 95.0\%$):** Tests with $< 95.0\%$ accuracy are recorded in session history, but are **strictly ineligible for Personal Best records**.
+4. **Pause Limits:**
+   - **15-Second Sprint:** No pause-count or cumulative pause-duration restriction.
+   - **60-Second Standard:** A maximum of **2 pause events** and **$\le 60\text{ seconds}$ total cumulative pause duration** is allowed. Any 60s test exceeding either limit is marked ineligible.
 
 ### 4.2 Deterministic XP Calculation (Aligned with D3 Governance)
 Following the approved D3 gamification model:
@@ -167,3 +169,6 @@ Following the approved D3 gamification model:
   `POST /api/v1/sessions`
 - The payload includes an immutable client-generated UUID (`sessionId`).
 - **Idempotency Guarantee:** If the user reloads the page, reviews history, or retries the test, the backend matches the existing `sessionId` and returns HTTP 200 with `duplicate: true`, rendering the stored scorecard. Duplicate XP awards, daily goal double-counting, and streak re-advancements are completely prevented by database constraints.
+
+> [!NOTE]
+> **Contract Reconciliation Note (`GAP-09`, `REV-01`, `API_CONTRACT.md §10` & `§10.2`):** The illustrative `$+100\text{ XP}$` Personal Best milestone bonus and `duplicate: true` field name above reflect an early D4 design example and are superseded by the implemented **`API_CONTRACT.md`** contracts: `POST /api/v1/sessions` awards `+0` fabricated PB bonus (per `GAP-09`), returns `201 Created` on initial write and `200 OK` on verified SHA-256 `payload_fingerprint` replay (`409` on mismatch/pre-V4 `NULL`), and Learning completion (`§10.2`) uses `idempotentReplay: true`.

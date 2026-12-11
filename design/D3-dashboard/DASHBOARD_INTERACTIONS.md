@@ -75,7 +75,7 @@ All shortcuts follow unambiguous, non-conflicting Windows desktop application co
 | `Ctrl + Shift + T` | Global | Toggles Visual Theme (Dark $\longleftrightarrow$ Light). | Custom application toggle |
 | `Ctrl + 1` | Global | Jumps directly to Dashboard (`/dashboard`). | Numeric module accelerator |
 | `Ctrl + 2` | Global | Jumps directly to Typing Test (`/test`). | Numeric module accelerator |
-| `Ctrl + 3` | Global | Jumps directly to Learning Mode (`/learning`). | Numeric module accelerator |
+| `Ctrl + 3` | Global | Jumps directly to Learning Mode (`/learning-mode`). | Numeric module accelerator |
 | `Ctrl + 4` | Global | Jumps directly to Skill Drills (`/drills`). | Numeric module accelerator |
 | `Ctrl + 5` | Global | Jumps directly to Developer Mode (`/developer`). | Numeric module accelerator |
 | `Ctrl + 6` | Global | Jumps directly to Typing Games (`/games`). | Numeric module accelerator |

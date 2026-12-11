@@ -25,7 +25,8 @@ The **Typing Trainer Design System** is an engineering-grade design framework bu
 
 ### 2.2 Visual Illustration Strategy (`PO-253-02` Option A Reconciled for Learning Mode)
 - **Custom Pastel Mechanical Gaming Keyboard:** A bespoke 65% mechanical keyboard aesthetic featuring rounded PBT keycaps in the canonical D2 five-color finger-zone palette (`Soft Mint`, `Soft Cream`, `Soft Rose`, `Soft Lavender`, `Muted Slate`) calibrated for Midnight Slate and Daylight Studio themes, paired with non-color indicators (`PO-253-02-D04`).
-- **Realistic Human Hand Anatomy:** When illustrating touch-typing ergonomics in Learning Mode, hand postures feature anatomically proportioned finger arches and neutral floating wrists (`PO-253-02` Option A: React + semantic SVG hand rig + optional compact side-profile posture SVG per `D03`; no Three.js, React Three Fiber, Rive/Lottie, or raster sprite sheets).
+- **Realistic Human Hand Anatomy:** When illustrating touch-typing ergonomics in Learning Mode, hand postures feature anatomically proportioned finger arches and neutral floating wrists (`PO-253-02` Option A historical baseline: React + semantic SVG hand rig + optional compact side-profile posture SVG per `D03`).
+- **Narrow `PO-253-02` 3D Supersession (`2026-12-08`):** The SVG-only constraint was subsequently superseded for primary interactive keyboard and hand visualization by an imperative `Three.js` + local Blender `.glb` runtime (`desktop/src/components/visuals/3d/`), retaining `PO-253-02` Option A SVG assets (`AnatomicalHandGuide`, `PastelMechanicalKeyboard`) as automatic 2D fallback and preserving `CUR-03 Bundle 1`, `CUR-02 Alt A`, and the canonical D2 five-color palette.
 - **Trophy & Milestone Assets:** Stylized metallic badge tiers (brushed bronze, polished silver, cobalt gold, diamond obsidian) rendered cleanly in vector/UI layers.
 
 ---

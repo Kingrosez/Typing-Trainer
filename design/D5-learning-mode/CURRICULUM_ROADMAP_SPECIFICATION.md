@@ -1,6 +1,6 @@
 # CURRICULUM ROADMAP SPECIFICATION (SCR-301)
 **Typing Trainer — Windows Desktop Application**
-*Screen ID: SCR-301 | Route: /learning | Target Resolution: 1440 × 900*
+*Screen ID: SCR-301 | Route: /learning-mode | Target Resolution: 1440 × 900*
 *Document Version: 1.1.0 | Stage: D5 Learning Mode Design (PO-253-02 Reconciled 2026-11-30)*
 *Date: 2026-11-17 (Reconciled 2026-11-30) | Status: D5 APPROVED — REVISED PER PO-253-02-D06*
 
@@ -149,7 +149,7 @@ The curriculum contains **exactly 32 lessons organized into 4 modules of exactly
 - **Separation of Lesson Completion vs. Module Mastery:**
   - A student achieves **"Lesson Completion"** by earning $\ge 1\text{ Star}$ ($\ge 90.0\%$ Accuracy). This unlocks the immediately following lesson in the sequence.
   - A student achieves **"Module Mastery"** *only* by completing the Module Capstone Assessment (Lessons 08, 16, 24, 32) with **$\ge 2\text{ Stars}$ ($\ge 95.0\%$ Accuracy AND Speed $\ge WPM_{target}$)**.
-  - **Zero Accident Unlocks:** Scoring 1 Star on a Capstone Assessment completes the lesson record for that specific attempt, but **STRICTLY PREVENTS** unlocking the next module. The subsequent module remains locked with a padlock glyph until the student retakes the capstone with $\ge 95\%$ accuracy.
+  - **Zero Accident Unlocks (`M4-PO-06`):** Scoring 1 Star on a Capstone Assessment records the attempt in `lesson_attempts` (`best_stars` updates monotonically), **keeps `is_completed = false` (`isPassed = false`, `capstonePassed = false`)**, and **STRICTLY PREVENTS** unlocking the next module. The subsequent module remains locked with a padlock glyph until the student retakes the capstone and achieves **$\ge 2\text{ Stars}$ ($\ge 95.0\%$ accuracy AND $\ge WPM_{target}$)**.
 - **Module Prerequisites:**
   - **Module 1 (Home Row):** Unlocked by default for all users.
   - **Module 2 (Upper Row):** Requires Module 1 Mastery Certification (Lesson 08 $\ge 2$ Stars, $\ge 95\%$ Acc, $\ge 20$ WPM).

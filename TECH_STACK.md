@@ -34,6 +34,7 @@ The application must work offline after installation. No cloud account, remote b
 | Validation | Jakarta Bean Validation | Request and configuration validation |
 | API documentation | Springdoc OpenAPI | API documentation and contract visibility |
 | Charts | Recharts | Analytics and progress visualizations |
+| 3D Visuals *(narrow `PO-253-02` supersession)* | Three.js (`0.187.0`) + Blender `.glb` *(with 2D SVG fallback)* | Imperative 3D mechanical keyboard (`60`-key Bundle 1) and rigged anatomical hands (`CUR-02 Alt A`) |
 | Backend build | Maven | Dependency management, compilation, testing, packaging |
 | Frontend tests | Vitest + React Testing Library | Unit and component tests |
 | Browser automation | Playwright | End-to-end UI tests |

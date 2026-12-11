@@ -63,7 +63,7 @@
 
 ### Decision 08: Offline-First Local Progress Persistence in SQLite
 - **Context:** Storing lesson progress, stars, best scores, and module unlocks.
-- **Decision:** Persisted in local SQLite tables (`lesson_progress`, `module_progress`) managed via Spring Boot. All progress is 100% local-first and functions offline without remote telemetry or cloud logins.
+- **Decision:** Persisted in local SQLite tables (`lesson_progress`, `module_progress`) managed via Spring Boot. All progress is 100% local-first and functions offline without remote telemetry or cloud logins. *(Reconciliation note: Implemented Flyway `V3__create_learning_mode_schema.sql` per `PO-253-01` Option A & `PO-253-06` uses tables `learning_progress` and `lesson_attempts`, with immutable curriculum metadata served from `lessons-v1.json`.)*
 - **Rationale:** Adheres strictly to the architectural baseline of single-user privacy and desktop independence.
 
 ---
@@ -89,7 +89,7 @@
 - **Decision:** 
   1. Standard lessons (01–07, 09–15, 17–23, 25–31) unlock the next sequential lesson upon achieving $\ge 1\text{ Star}$ ($\ge 90.0\%$ accuracy).
   2. Module Capstone Assessments (08, 16, 24, 32) require $\ge 2\text{ Stars}$ ($\ge 95.0\%$ accuracy AND speed target met: 20/30/40/50 WPM) to award Module Mastery and unlock the subsequent module.
-  3. Achieving 1 Star on a Capstone logs the attempt as a valid lesson completion record, but explicitly **fails** the Module Mastery gate and does **not** unlock the next module.
+  3. Per resolved decision **`M4-PO-06`**, achieving 1 Star on a Capstone logs the attempt in `lesson_attempts` (`stars_earned = 1`, `best_stars` preserved monotonically), **keeps `is_passed = false` and `learning_progress.is_completed = false`**, explicitly **fails** the Module Mastery gate, and does **not** unlock the next module (`>= 2★` with `>= 95.0%` accuracy AND `>= WPM_target` is required).
   4. Accuracy is strictly dominant: achieving 100 WPM with $< 90.0\%$ accuracy results in 0 Stars (fail/incomplete).
 - **Rationale:** Prevents students from advancing to higher keyboard rows with uncorrected sloppy habits, while recognizing partial practice without corrupting curriculum progression.
 

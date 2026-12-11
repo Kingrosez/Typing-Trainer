@@ -303,6 +303,7 @@ Run these checks before committing changes.
 cd desktop
 npm run build
 npm test
+npm run test:e2e
 ```
 
 If configured:
@@ -321,7 +322,26 @@ cd backend
 
 ### Desktop
 
-Build and test the Tauri application using the scripts configured in the repository.
+Build and test the Tauri application using the scripts configured in the repository:
+
+```powershell
+cd desktop/src-tauri
+cargo fmt --all -- --check
+cargo check --tests --locked
+cargo clippy --all-targets --locked -- -D warnings
+cargo test --locked
+cargo build --locked
+```
+
+> **Windows Rust Test Harness Resolution (Fixed):** Previously, running Rust unit tests compiled into `[lib]` (`app_lib-*.exe`) crashed on Windows MinGW GNU with `0xc0000139` (`STATUS_ENTRYPOINT_NOT_FOUND`) because `tauri_build::build()` linked `.rsrc` (`ComCtl32 v6`) only via `rustc-link-arg-bins`. Unit/integration tests now reside in [`desktop/src-tauri/tests/backend_suite.rs`](desktop/src-tauri/tests/backend_suite.rs) with `[lib] test = false`, `[[bin]] test = false` in [`Cargo.toml`](desktop/src-tauri/Cargo.toml), and `cargo:rustc-link-arg-tests=` in [`build.rs`](desktop/src-tauri/build.rs), allowing standard `cargo test --locked` to pass cleanly (`17 passed; 0 failed`) alongside `cargo clippy --all-targets --locked -- -D warnings`.
+
+### Bundled Java 21 Runtime Staging (`T4`)
+
+Stage the Spring Boot JAR and stripped OpenJDK 21 `jlink` image (`desktop/src-tauri/resources/backend/`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/windows/package-backend-jre.ps1
+```
 
 Verify:
 

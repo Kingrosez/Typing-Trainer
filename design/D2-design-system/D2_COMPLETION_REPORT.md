@@ -115,7 +115,7 @@ Both themes share identical semantic variable names in Figma and Tailwind CSS:
    - *Asset 1:* 3D Pastel Mechanical Gaming Keyboard model (65% form factor, DSA keycaps).
    - *Asset 2:* 3D Realistic Human Hand Rig (anatomical neutral wrist posture, C-curve finger reaches).
    - *Asset 3:* Metallic Achievement Trophies (Bronze, Silver, Gold, Platinum, Diamond, Hologram Amethyst).
-   - *Status:* Vector SVG components in Figma/specs act as functional specifications; for Learning Mode (`SCR-301`–`SCR-304`), **`PO-253-02` (`2026-11-30`)** selects **Option A (React + semantic SVG)** as the preferred design/planning direction rather than Meshy AI / Blender WebGL/GLTF runtime assets.
+   - *Status:* Vector SVG components in Figma/specs act as functional specifications; for Learning Mode (`SCR-301`–`SCR-304`), **`PO-253-02` (`2026-11-30`)** initially selected **Option A (React + semantic SVG)** for design planning, and a subsequent PO authorization (`2026-12-08`) narrowly superseded SVG-only rendering with imperative `Three.js` + local Blender `.glb` assets (`keyboard_60_ansi.glb`, `hands_ergonomic_rig.glb`) while preserving React SVG components as automatic 2D fallback (`Step 2–4` Learning drill workflow remains `NOT AUTHORIZED`).
 3. **Figma Tool Limit:** The authenticated Figma account operates on the **Starter Plan** (limit: 3 pages per file, tool call rate limit reached). The design system was architected to fit into 3 pages without sacrificing fidelity.
 
 ---

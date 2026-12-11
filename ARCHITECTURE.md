@@ -46,6 +46,7 @@ Recommendations in the initial release will use deterministic rules and locally 
 | Data access | Spring Data JPA | Persistence abstraction |
 | Migrations | Flyway | Versioned database schema |
 | Charts | Recharts | Progress and performance visualizations |
+| 3D Visuals *(narrow `PO-253-02` supersession)* | Three.js + local Blender `.glb` *(2D SVG fallback)* | Lazy-loaded 3D keyboard & rigged hand stage (`visuals/3d/`, `public/models/`), strictly decoupled from typing keystroke loop |
 | Backend build | Maven | Dependency management and packaging |
 
 Use compatible, supported patch versions when implementation begins. Pin dependency versions and document upgrades.

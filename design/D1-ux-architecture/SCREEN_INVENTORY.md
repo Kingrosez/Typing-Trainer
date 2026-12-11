@@ -17,10 +17,10 @@ This document catalogs every functional screen and modal across the Typing Train
 | **SCR-201** | Typing Test Setup & Config | 02. Typing Test | `/test` |
 | **SCR-202** | Live Typing Test Arena | 02. Typing Test | `/test/active` |
 | **SCR-203** | Test Results & Performance Summary | 02. Typing Test | `/test/results/:id` |
-| **SCR-301** | Touch-Typing Curriculum Roadmap | 03. Learning Mode | `/learning` |
-| **SCR-302** | Lesson Briefing & Finger Intro | 03. Learning Mode | `/learning/lesson/:id` |
-| **SCR-303** | Interactive Lesson Drill Stage | 03. Learning Mode | `/learning/lesson/:id/drill` |
-| **SCR-304** | Module Mastery Assessment | 03. Learning Mode | `/learning/module/:id/mastery` |
+| **SCR-301** | Touch-Typing Curriculum Roadmap | 03. Learning Mode | `/learning-mode` |
+| **SCR-302** | Lesson Briefing & Finger Intro | 03. Learning Mode | `/learning-mode/lesson/:id` |
+| **SCR-303** | Interactive Lesson Drill Stage | 03. Learning Mode | `/learning-mode/lesson/:id/drill` |
+| **SCR-304** | Module Mastery Assessment | 03. Learning Mode | `/learning-mode/module/:id/mastery` |
 | **SCR-401** | Skill Drills Catalog & Hub | 04. Skill Drills | `/drills` |
 | **SCR-402** | Weak-Key Remediation Generator | 04. Skill Drills | `/drills/weak-keys` |
 | **SCR-403** | N-Grams & Bigrams Practice Stage | 04. Skill Drills | `/drills/ngrams` |
@@ -102,7 +102,7 @@ This document catalogs every functional screen and modal across the Typing Train
 - **Secondary Actions:** View personal bests, review recent session mini-cards, quick-switch test presets.
 - **Key Information:** Streak counter (days + freeze shields), Daily practice goal progress ring (mins & words), Overall Level + XP bar, Top 3 Personal Bests (15s, 60s, Dev Mode), Deterministic Recommendation Card ("Practice 'P' and 'B' reaches").
 - **Navigation Entry:** Primary sidebar "Dashboard", app launch, or logo click.
-- **Navigation Exit:** Routes to `/test`, `/learning`, `/drills`, or `/analytics`.
+- **Navigation Exit:** Routes to `/test`, `/learning-mode`, `/drills`, or `/analytics`.
 - **States:**
   - *Empty:* Friendly welcome state with "Take your first benchmark test" prominent button.
   - *Loading:* Skeleton cards for stats and streak rings.

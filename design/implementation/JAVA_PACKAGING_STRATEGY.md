@@ -88,13 +88,21 @@ To include the bundled runtime and JAR in the installer payload, Tauri bundle re
 {
   "bundle": {
     "resources": [
-      "resources/backend/**"
+      "resources/backend"
     ]
   }
 }
 ```
 
 ---
+
+> [!NOTE]
+> **Implementation & Scope Reconciliation (`2026-12-11` — Bundled JRE & Resource Staging Implemented; WiX `.msi` Packaging Externally Gated):**
+> Sections 2–5 match the implemented `T4` runtime staging and `%LOCALAPPDATA%` baseline:
+> 1. **`bundle.resources` & Bundled `jlink` JRE Staging:** [`desktop/src-tauri/tauri.conf.json`](../../desktop/src-tauri/tauri.conf.json) defines `"resources": ["resources/backend"]` (tracked with `desktop/src-tauri/resources/backend/README.md`), and [`scripts/windows/package-backend-jre.ps1`](../../scripts/windows/package-backend-jre.ps1) builds the stripped OpenJDK 21 `jlink` image (`desktop/src-tauri/resources/backend/jre/bin/java.exe`, ~49.38 MB) and stages `typing-trainer-backend.jar` (~69.01 MB) for clean isolated smoke-boot verification (`jre/` and `.jar` remain gitignored).
+> 2. **Implemented `manager.rs` Runtime Resolution:** [`desktop/src-tauri/src/backend/manager.rs`](../../desktop/src-tauri/src/backend/manager.rs) (`locate_backend_runtime_with_exe`) prefers `<EXE_DIR>/resources/backend/typing-trainer-backend.jar` + `<EXE_DIR>/resources/backend/jre/bin/java.exe`, falling back cleanly to `<EXE_DIR>/resources/` and developer `backend/target/` + `mvnw.cmd`.
+> 3. **Canonical Database Root (`%LOCALAPPDATA%`):** [`desktop/src-tauri/src/backend/manager.rs`](../../desktop/src-tauri/src/backend/manager.rs) (`prepare_database_path()`) and [`desktop/src-tauri/src/lib.rs`](../../desktop/src-tauri/src/lib.rs) (`get_app_data_dir()`) resolve `dirs::data_local_dir()` (`%LOCALAPPDATA%\TypingTrainer\data\typing-trainer.db`), matching [`backend/src/main/resources/application.yml#L5`](../../backend/src/main/resources/application.yml#L5) and [`DATABASE.md`](../../DATABASE.md), with non-destructive copy-if-absent migration from legacy `%APPDATA%`.
+> 4. **Installer Binary Gate:** WiX Toolset (`wix`/`candle`/`light`) and NSIS (`makensis`) are not installed in this workstation environment, so `.msi`/`.exe` installer artifact generation and clean-VM `WIN-LIFE-01..09` installation checks remain externally blocked until executed on a WiX-equipped Windows runner.
 
 ## 4. Runtime Process Launch Command
 

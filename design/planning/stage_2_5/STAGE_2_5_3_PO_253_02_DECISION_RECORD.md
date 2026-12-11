@@ -149,6 +149,13 @@ These discrepancies live in executable code, static JSON curriculum data, or sep
 ## 6. Explicit Non-Authorization Confirmation
 
 - **Implementation NOT Authorized:** No frontend components, SVG hand assets, `VirtualKeyboard.tsx` changes, backend services, or tests were written or scheduled.
+
+---
+
+## 5. Subsequent Narrow 3D Supersession Addendum (`2026-12-08 / 2026-12-10`)
+
+> [!NOTE]
+> **Historical Record Preserved (`PO-253-02` `2026-11-30`):** Sections 1–4 above are preserved verbatim as the `2026-11-30` design-planning record. On `2026-12-08`, the Product Owner **narrowly superseded** the SVG-only technical constraint in Section 3 (`Option A`) by authorizing imperative **Three.js + local Blender `.glb` models** (`desktop/src/components/visuals/3d/`, `desktop/public/models/keyboard_60_ansi.glb` and `hands_ergonomic_rig.glb`) while **retaining** React SVG components (`AnatomicalHandGuide`, `PastelMechanicalKeyboard`) as automatic 2D fallback, **`PO-253-02-D01`–`D06`**, **`CUR-03 Bundle 1`**, and **`CUR-02 Alt A`**. Unrelated governance boundaries (`Stage 2.5.3 Step 1: NOT ACCEPTED`, `Steps 2–4: NOT AUTHORIZED`) remain unchanged.
 - **`REV-03`:** Remains **`NOT AUTHORIZED`**.
 - **`Stage 2.5.3 Step 1`:** Remains **`NOT ACCEPTED`**.
 - **`Stage 2.5.3 Step 2` & `Steps 3–4`:** Remain **`NOT AUTHORIZED`**.
