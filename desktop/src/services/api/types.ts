@@ -57,3 +57,29 @@ export interface TypingSessionResponse {
   xpEarned: number;
   isOfficialBenchmark: boolean;
 }
+
+export interface KeyTelemetryDto {
+  keyChar: string;
+  opportunities: number;
+  errors: number;
+  totalLatencyMs: number;
+}
+
+export interface TypingSessionSubmissionRequest {
+  sessionId: string;
+  grossWpm: number;
+  netWpm: number;
+  accuracy: number;
+  totalErrors: number;
+  rawCharacters: number;
+  correctCharacters: number;
+  durationSeconds: number;
+  passage?: string;
+  sessionMode?: string;
+  testDurationTarget?: number;
+  corpusType?: string;
+  pauseCount?: number;
+  cumulativePauseSeconds?: number;
+  keyTelemetry?: KeyTelemetryDto[];
+  telemetryOverflow?: boolean;
+}

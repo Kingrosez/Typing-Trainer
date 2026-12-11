@@ -1,6 +1,7 @@
 import React from "react";
 import type { UserStatusDto, DailyGoalDto } from "@/services/api/dashboardTypes";
-import { Flame, Shield, CheckCircle2, Clock, Sparkles } from "lucide-react";
+import { CheckCircle2, Clock } from "lucide-react";
+import { Stylized3DEmblem, VisualAssetBoundary } from "@/components/visuals";
 
 interface GamificationProgressionWidgetProps {
   userStatus: UserStatusDto;
@@ -113,8 +114,10 @@ export const GamificationProgressionWidget: React.FC<GamificationProgressionWidg
       {/* Progress Bar and XP Progression */}
       <div className="my-3 space-y-1.5">
         <div className="flex justify-between items-center text-xs font-mono">
-          <span className="text-foreground font-semibold flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-500" />
+          <span className="text-foreground font-semibold flex items-center gap-1.5">
+            <VisualAssetBoundary assetName="XP Crystal" fallbackContent={null}>
+              <Stylized3DEmblem variant="xp-crystal" size={18} />
+            </VisualAssetBoundary>
             <span>Progress to Level {currentLevel + 1}</span>
           </span>
           <span className="text-muted-foreground font-medium">
@@ -164,7 +167,13 @@ export const GamificationProgressionWidget: React.FC<GamificationProgressionWidg
                 : "Meet your daily goal today to start a streak."
             }
           >
-            <Flame className={`w-4 h-4 ${currentStreakDays > 0 ? "text-amber-500 fill-amber-500/20 animate-pulse" : "text-muted-foreground"}`} />
+            <VisualAssetBoundary assetName="Streak Flame" fallbackContent={null}>
+              <Stylized3DEmblem
+                variant="streak-flame"
+                size={20}
+                className={currentStreakDays > 0 ? "" : "opacity-45 grayscale"}
+              />
+            </VisualAssetBoundary>
             <span>
               {currentStreakDays} {currentStreakDays === 1 ? "Day" : "Days"} Streak
             </span>
@@ -182,8 +191,16 @@ export const GamificationProgressionWidget: React.FC<GamificationProgressionWidg
           title={`Streak Freeze: 1 shield earned per 7 consecutive days of daily goals (max 2). Currently holding ${freezeShieldsAvailable} shield(s).`}
         >
           <div className="flex items-center gap-0.5" aria-hidden="true">
-            <Shield className={`w-3.5 h-3.5 ${freezeShieldsAvailable >= 1 ? "text-cyan-500 fill-cyan-500/30" : "text-muted-foreground/40"}`} />
-            <Shield className={`w-3.5 h-3.5 ${freezeShieldsAvailable >= 2 ? "text-cyan-500 fill-cyan-500/30" : "text-muted-foreground/40"}`} />
+            <Stylized3DEmblem
+              variant="freeze-shield"
+              size={16}
+              className={freezeShieldsAvailable >= 1 ? "" : "opacity-30 grayscale"}
+            />
+            <Stylized3DEmblem
+              variant="freeze-shield"
+              size={16}
+              className={freezeShieldsAvailable >= 2 ? "" : "opacity-30 grayscale"}
+            />
           </div>
           <span className="font-mono font-medium text-foreground">
             {freezeShieldsAvailable} / 2

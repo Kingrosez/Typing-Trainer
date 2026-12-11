@@ -1,8 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor, fireEvent } from "@testing-library/react";
+import { render, screen, waitFor, fireEvent, act } from "@testing-library/react";
 import Dashboard from "../Dashboard";
 import { dashboardService } from "@/services/api/dashboardService";
 import type { DashboardSummaryResponse } from "@/services/api/dashboardTypes";
+import {
+  BackendHealthContext,
+  type BackendHealthState,
+} from "@/hooks/backendHealthContext";
 
 const mockNavigate = vi.fn();
 vi.mock("react-router-dom", () => ({
@@ -177,6 +181,219 @@ describe("Dashboard Page (Stage 2.2 Integration)", () => {
     await waitFor(() => {
       expect(dashboardService.updateDailyGoal).toHaveBeenCalledWith({ targetMinutes: 25 });
       expect(screen.getByText("15 / 25 mins")).toBeInTheDocument();
+    });
+  });
+
+  describe("Backend Lifecycle Race & Stale-Response Protection (PO-DASH-RACE)", () => {
+    const makeHealth = (
+      overrides: Partial<BackendHealthState> = {}
+    ): BackendHealthState => ({
+      state: "Starting",
+      port: null,
+      error: null,
+      lastChecked: null,
+      retry: vi.fn(),
+      ...overrides,
+    });
+
+    it("1 & 2. waits cleanly during Starting and auto-fetches once upon transition to Online", async () => {
+      vi.mocked(dashboardService.getDashboardSummary).mockResolvedValueOnce(mockSummary);
+      const retry = vi.fn();
+
+      const { rerender } = render(
+        <BackendHealthContext.Provider value={makeHealth({ state: "Starting", retry })}>
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+
+      // Must NOT fetch before apiClient connection is initialized
+      expect(dashboardService.getDashboardSummary).not.toHaveBeenCalled();
+      expect(screen.getByLabelText(/Loading dashboard\.\.\./i)).toBeInTheDocument();
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+
+      // Transition to Online triggers single automatic fetch
+      rerender(
+        <BackendHealthContext.Provider
+          value={makeHealth({ state: "Online", port: 54321, retry })}
+        >
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByText("Welcome back, Alex! 👋")).toBeInTheDocument();
+      });
+      expect(dashboardService.getDashboardSummary).toHaveBeenCalledTimes(1);
+
+      // Re-rendering while Online (or transient Reconnecting -> Online without failure) does not duplicate fetches
+      rerender(
+        <BackendHealthContext.Provider
+          value={makeHealth({ state: "Reconnecting", port: 54321, retry })}
+        >
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+      rerender(
+        <BackendHealthContext.Provider
+          value={makeHealth({ state: "Online", port: 54321, retry })}
+        >
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+      expect(dashboardService.getDashboardSummary).toHaveBeenCalledTimes(1);
+    });
+
+    it("3. fetches immediately once when already Online on mount", async () => {
+      vi.mocked(dashboardService.getDashboardSummary).mockResolvedValueOnce(mockSummary);
+
+      render(
+        <BackendHealthContext.Provider
+          value={makeHealth({ state: "Online", port: 54321 })}
+        >
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByText("Welcome back, Alex! 👋")).toBeInTheDocument();
+      });
+      expect(dashboardService.getDashboardSummary).toHaveBeenCalledTimes(1);
+    });
+
+    it("4. renders explicit Offline fallback banner cleanly without calling summary API when backend stays Offline", () => {
+      const retry = vi.fn();
+      render(
+        <BackendHealthContext.Provider
+          value={makeHealth({
+            state: "Offline",
+            error: "Connection refused",
+            retry,
+          })}
+        >
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+
+      expect(dashboardService.getDashboardSummary).not.toHaveBeenCalled();
+      expect(screen.getByRole("status")).toHaveTextContent(/Connection refused/i);
+      expect(screen.getByText(/Welcome to Typing Trainer, Typist! ⌨/i)).toBeInTheDocument();
+    });
+
+    it("5. invokes backend retry on initialization Error and recovers automatically once Online", async () => {
+      vi.mocked(dashboardService.getDashboardSummary).mockResolvedValueOnce(mockSummary);
+      const retry = vi.fn();
+
+      const { rerender } = render(
+        <BackendHealthContext.Provider
+          value={makeHealth({
+            state: "Error",
+            error: "Unexpected health response status: DOWN",
+            retry,
+          })}
+        >
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+
+      expect(screen.getByRole("status")).toHaveTextContent(/Unexpected health response/i);
+      fireEvent.click(screen.getByRole("button", { name: /Retry Connection/i }));
+      expect(retry).toHaveBeenCalledTimes(1);
+
+      rerender(
+        <BackendHealthContext.Provider
+          value={makeHealth({ state: "Online", port: 54321, retry })}
+        >
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByText("Welcome back, Alex! 👋")).toBeInTheDocument();
+      });
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    });
+
+    it("6. ignores in-flight response cleanly if Dashboard unmounts before request settles", async () => {
+      let resolveDeferred!: (value: DashboardSummaryResponse) => void;
+      const deferred = new Promise<DashboardSummaryResponse>((res) => {
+        resolveDeferred = res;
+      });
+      vi.mocked(dashboardService.getDashboardSummary).mockReturnValueOnce(deferred);
+      const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+      const { unmount } = render(
+        <BackendHealthContext.Provider
+          value={makeHealth({ state: "Online", port: 54321 })}
+        >
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+
+      unmount();
+
+      await act(async () => {
+        resolveDeferred(mockSummary);
+        await deferred;
+      });
+
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+      consoleErrorSpy.mockRestore();
+    });
+
+    it("7. prevents a slower stale failure from overwriting newer Online recovery state", async () => {
+      let rejectStale!: (reason: Error) => void;
+      const stalePromise = new Promise<DashboardSummaryResponse>((_, rej) => {
+        rejectStale = rej;
+      });
+      const freshSummary: DashboardSummaryResponse = {
+        ...mockSummary,
+        userStatus: { ...mockSummary.userStatus, displayName: "FreshUser" },
+      };
+      vi.mocked(dashboardService.getDashboardSummary)
+        .mockReturnValueOnce(stalePromise)
+        .mockResolvedValueOnce(freshSummary);
+
+      const retry = vi.fn();
+      const { rerender } = render(
+        <BackendHealthContext.Provider
+          value={makeHealth({ state: "Online", port: 54321, retry })}
+        >
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+
+      // Simulate transient Offline invalidating in-flight stalePromise, then recovering to Online
+      rerender(
+        <BackendHealthContext.Provider
+          value={makeHealth({ state: "Offline", error: "Restarting", retry })}
+        >
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+      rerender(
+        <BackendHealthContext.Provider
+          value={makeHealth({ state: "Online", port: 54321, retry })}
+        >
+          <Dashboard />
+        </BackendHealthContext.Provider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByText("Welcome back, FreshUser! 👋")).toBeInTheDocument();
+      });
+
+      // Now reject the earlier stale request — must NOT flip Dashboard back to error banner!
+      await act(async () => {
+        rejectStale(new Error("Stale late timeout"));
+        try {
+          await stalePromise;
+        } catch {
+          // expected rejection
+        }
+      });
+
+      expect(screen.getByText("Welcome back, FreshUser! 👋")).toBeInTheDocument();
+      expect(screen.queryByText(/Stale late timeout/i)).not.toBeInTheDocument();
     });
   });
 });

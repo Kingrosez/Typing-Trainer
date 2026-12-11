@@ -1,10 +1,12 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Zap, AlertCircle, RefreshCw } from "lucide-react";
 import { dashboardService } from "@/services/api/dashboardService";
 import type { DashboardSummaryResponse } from "@/services/api/dashboardTypes";
+import { useOptionalBackendHealth } from "@/hooks/backendHealthContext";
+import { useShellStore } from "@/store/useShellStore";
 import { WelcomeStatusHeader } from "./components/WelcomeStatusHeader";
 import { DailyGoalCapsule } from "./components/DailyGoalCapsule";
 import { PrimaryMetricCards } from "./components/PrimaryMetricCards";
@@ -16,6 +18,7 @@ import { GamificationProgressionWidget } from "./components/GamificationProgress
 import { PersonalBestShowcase } from "./components/PersonalBestShowcase";
 import { RecentSessionsTable } from "./components/RecentSessionsTable";
 import { DashboardSkeleton } from "./components/DashboardSkeleton";
+import { Stylized3DEmblem, VisualAssetBoundary } from "@/components/visuals";
 
 const DEFAULT_OFFLINE_SUMMARY: DashboardSummaryResponse = {
   userStatus: {
@@ -58,35 +61,109 @@ const DEFAULT_OFFLINE_SUMMARY: DashboardSummaryResponse = {
 
 export default function Dashboard() {
   const navigate = useNavigate();
+  const backendHealth = useOptionalBackendHealth();
   const [summary, setSummary] = useState<DashboardSummaryResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [isUpdatingGoal, setIsUpdatingGoal] = useState<boolean>(false);
+  const isMountedRef = useRef<boolean>(true);
+  const requestSeqRef = useRef<number>(0);
+  const hasLiveSummaryRef = useRef<boolean>(false);
+  const hasErrorRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      requestSeqRef.current += 1;
+    };
+  }, []);
 
   const fetchDashboardData = useCallback(async () => {
+    const requestId = ++requestSeqRef.current;
+    hasErrorRef.current = false;
     setLoading(true);
     setError(null);
     try {
       const data = await dashboardService.getDashboardSummary();
+      if (!isMountedRef.current || requestId !== requestSeqRef.current) {
+        return;
+      }
+      hasLiveSummaryRef.current = true;
+      hasErrorRef.current = false;
       setSummary(data);
+      useShellStore.getState().setUserStatus(data.userStatus);
+      setError(null);
     } catch (err: unknown) {
+      if (!isMountedRef.current || requestId !== requestSeqRef.current) {
+        return;
+      }
       const message = err instanceof Error ? err.message : "Unable to reach local backend service";
+      hasErrorRef.current = true;
       setError(message);
       // Fallback to default offline structure so UI remains operable
       setSummary((prev) => prev ?? DEFAULT_OFFLINE_SUMMARY);
     } finally {
-      setLoading(false);
+      if (isMountedRef.current && requestId === requestSeqRef.current) {
+        setLoading(false);
+      }
     }
   }, []);
 
+  const backendState = backendHealth?.state ?? null;
+  const backendError = backendHealth?.error ?? null;
+
   useEffect(() => {
-    fetchDashboardData();
-  }, [fetchDashboardData]);
+    // Standalone mount outside AppShell (e.g., isolated unit tests): fetch immediately.
+    if (backendState === null) {
+      void fetchDashboardData();
+      return;
+    }
+
+    // Hold in skeleton loading while AppShell completes IPC handshake & initial /health probe.
+    if (backendState === "Starting") {
+      hasErrorRef.current = false;
+      setError(null);
+      if (!hasLiveSummaryRef.current) {
+        setLoading(true);
+      }
+      return;
+    }
+
+    // Auto-fetch on initial Online readiness or automatic recovery after Offline/Error fallback.
+    if (backendState === "Online") {
+      if (!hasLiveSummaryRef.current || hasErrorRef.current) {
+        void fetchDashboardData();
+      }
+      return;
+    }
+
+    // Terminal startup failure / offline state: invalidate stale in-flight fetches & show fallback.
+    if (backendState === "Offline" || backendState === "Error") {
+      requestSeqRef.current += 1;
+      hasErrorRef.current = true;
+      setLoading(false);
+      setError(backendError ?? "Unable to reach local backend service");
+      setSummary((prev) => prev ?? DEFAULT_OFFLINE_SUMMARY);
+    }
+  }, [backendState, backendError, fetchDashboardData]);
+
+  const handleRetryConnection = useCallback(() => {
+    if (backendHealth && backendHealth.state !== "Online") {
+      hasErrorRef.current = false;
+      setLoading(true);
+      setError(null);
+      backendHealth.retry();
+      return;
+    }
+    void fetchDashboardData();
+  }, [backendHealth, fetchDashboardData]);
 
   const handleUpdateDailyGoal = async (targetMinutes: number) => {
     setIsUpdatingGoal(true);
     try {
       const updatedGoal = await dashboardService.updateDailyGoal({ targetMinutes });
+      if (!isMountedRef.current) return;
       setSummary((prev) => {
         if (!prev) return prev;
         return {
@@ -95,7 +172,9 @@ export default function Dashboard() {
         };
       });
     } finally {
-      setIsUpdatingGoal(false);
+      if (isMountedRef.current) {
+        setIsUpdatingGoal(false);
+      }
     }
   };
 
@@ -105,13 +184,22 @@ export default function Dashboard() {
         title="Dashboard"
         subtitle="Your personalized typing command center. Pick up where you left off or jump into practice."
         actions={
-          <Button
-            onClick={() => navigate("/typing-test")}
-            className="space-x-1.5 shadow-sm"
-          >
-            <Zap className="w-4 h-4 fill-current" />
-            <span>Start Practice Test</span>
-          </Button>
+          <div className="flex items-center gap-3">
+            <VisualAssetBoundary assetName="Dashboard 3D Keyboard Emblem" fallbackContent={null}>
+              <Stylized3DEmblem
+                variant="keyboard-hero"
+                size={42}
+                className="hidden sm:block"
+              />
+            </VisualAssetBoundary>
+            <Button
+              onClick={() => navigate("/typing-test")}
+              className="space-x-1.5 shadow-sm"
+            >
+              <Zap className="w-4 h-4 fill-current" />
+              <span>Start Practice Test</span>
+            </Button>
+          </div>
         }
       />
 
@@ -131,8 +219,8 @@ export default function Dashboard() {
           <Button
             variant="outline"
             size="sm"
-            onClick={fetchDashboardData}
-            disabled={loading}
+            onClick={handleRetryConnection}
+            disabled={loading || backendState === "Starting" || backendState === "Reconnecting"}
             className="h-7 text-xs border-amber-500/30 hover:bg-amber-500/10 cursor-pointer"
           >
             <RefreshCw className={`w-3 h-3 mr-1.5 ${loading ? "animate-spin" : ""}`} />

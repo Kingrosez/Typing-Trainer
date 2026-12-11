@@ -1,5 +1,5 @@
 import { apiClient } from "./apiClient";
-import type { PagedResponse, TypingSessionResponse } from "./types";
+import type { PagedResponse, TypingSessionResponse, TypingSessionSubmissionRequest } from "./types";
 
 export class SessionService {
   /**
@@ -19,6 +19,22 @@ export class SessionService {
 
     return apiClient.get<PagedResponse<TypingSessionResponse>>(
       `/api/v1/sessions?${params.toString()}`,
+      {
+        requiresAuth: true,
+      }
+    );
+  }
+
+  /**
+   * Submits a completed typing session to the backend for persistence and analytics.
+   * Uses client-provided UUID for idempotency.
+   */
+  public async submitSession(
+    request: TypingSessionSubmissionRequest
+  ): Promise<TypingSessionResponse> {
+    return apiClient.post<TypingSessionResponse>(
+      "/api/v1/sessions",
+      request,
       {
         requiresAuth: true,
       }

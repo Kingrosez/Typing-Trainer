@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Zap, GraduationCap, Target, Code2, Gamepad2, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Stylized3DEmblem, VisualAssetBoundary, type EmblemVariant, type FingerZone } from "@/components/visuals";
 
 interface PracticeCard {
   id: string;
@@ -9,8 +10,9 @@ interface PracticeCard {
   route: string;
   shortcut: string;
   shortcutKey: string;
-  icon: React.ComponentType<{ className?: string }>;
-  iconColor: string;
+  emblem: EmblemVariant;
+  keycapLegend?: string;
+  fingerZone?: FingerZone;
   badgeColor: string;
 }
 
@@ -22,8 +24,7 @@ const PRACTICE_CARDS: PracticeCard[] = [
     route: "/typing-test",
     shortcut: "Ctrl+2",
     shortcutKey: "2",
-    icon: Zap,
-    iconColor: "text-primary bg-primary/10",
+    emblem: "keyboard-hero",
     badgeColor: "text-primary",
   },
   {
@@ -33,8 +34,9 @@ const PRACTICE_CARDS: PracticeCard[] = [
     route: "/learning-mode",
     shortcut: "Ctrl+3",
     shortcutKey: "3",
-    icon: GraduationCap,
-    iconColor: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10",
+    emblem: "keycap-3d",
+    keycapLegend: "F",
+    fingerZone: "index",
     badgeColor: "text-emerald-600 dark:text-emerald-400",
   },
   {
@@ -44,8 +46,7 @@ const PRACTICE_CARDS: PracticeCard[] = [
     route: "/skill-drills",
     shortcut: "Ctrl+4",
     shortcutKey: "4",
-    icon: Target,
-    iconColor: "text-purple-600 dark:text-purple-400 bg-purple-500/10",
+    emblem: "drill-velocity",
     badgeColor: "text-purple-600 dark:text-purple-400",
   },
   {
@@ -55,8 +56,7 @@ const PRACTICE_CARDS: PracticeCard[] = [
     route: "/developer-mode",
     shortcut: "Ctrl+5",
     shortcutKey: "5",
-    icon: Code2,
-    iconColor: "text-cyan-600 dark:text-cyan-400 bg-cyan-500/10",
+    emblem: "dev-ts",
     badgeColor: "text-cyan-600 dark:text-cyan-400",
   },
   {
@@ -66,8 +66,7 @@ const PRACTICE_CARDS: PracticeCard[] = [
     route: "/typing-games",
     shortcut: "Ctrl+6",
     shortcutKey: "6",
-    icon: Gamepad2,
-    iconColor: "text-pink-600 dark:text-pink-400 bg-pink-500/10",
+    emblem: "game-meteor",
     badgeColor: "text-pink-600 dark:text-pink-400",
   },
 ];
@@ -87,26 +86,29 @@ export const QuickPracticeCards: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-        {PRACTICE_CARDS.map((card) => {
-          const Icon = card.icon;
-          return (
-            <button
-              key={card.id}
-              onClick={() => navigate(card.route)}
-              className="flex flex-col justify-between p-4 text-left rounded-xl border border-border bg-card hover:border-primary/50 transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer group shadow-sm"
-              aria-label={`${card.title} - Shortcut: ${card.shortcut}`}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <div
-                    className={`flex items-center justify-center w-8 h-8 rounded-lg ${card.iconColor} group-hover:scale-105 transition-transform`}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <kbd className="text-[10px] font-mono font-medium text-muted-foreground bg-secondary px-1.5 py-0.5 rounded border border-border">
-                    {card.shortcut}
-                  </kbd>
+        {PRACTICE_CARDS.map((card) => (
+          <button
+            key={card.id}
+            onClick={() => navigate(card.route)}
+            className="flex flex-col justify-between p-4 text-left rounded-xl border border-border bg-card hover:border-primary/50 transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer group shadow-sm"
+            aria-label={`${card.title} - Shortcut: ${card.shortcut}`}
+          >
+            <div>
+              <div className="flex items-center justify-between mb-2.5">
+                <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-secondary/50 border border-border/60 group-hover:scale-105 transition-transform">
+                  <VisualAssetBoundary assetName={card.title} fallbackContent={null}>
+                    <Stylized3DEmblem
+                      variant={card.emblem}
+                      size={30}
+                      keycapLegend={card.keycapLegend}
+                      fingerZone={card.fingerZone}
+                    />
+                  </VisualAssetBoundary>
                 </div>
+                <kbd className="text-[10px] font-mono font-medium text-muted-foreground bg-secondary px-1.5 py-0.5 rounded border border-border">
+                  {card.shortcut}
+                </kbd>
+              </div>
                 <h3 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors">
                   {card.title}
                 </h3>
@@ -120,8 +122,7 @@ export const QuickPracticeCards: React.FC = () => {
                 <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </div>
             </button>
-          );
-        })}
+        ))}
       </div>
     </section>
   );
