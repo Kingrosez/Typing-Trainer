@@ -1,0 +1,171 @@
+{
+  "manifestVersion": 1,
+  "cspCompressionCompliance": "No Draco, no KTX2, no external URIs, embedded PNG bufferView decoded via createImageBitmap",
+  "assets": [
+    {
+      "id": "keyboard_60_ansi",
+      "runtimePath": "public/models/keyboard_60_ansi.glb",
+      "blendSource": "assets-src/blender/keyboard_60_ansi.blend",
+      "buildScript": "assets-src/blender/build_keyboard.py",
+      "sizeBytes": 368164,
+      "sha256": "1a16f3014e9a6f0d0515d4ccc7714a2970fc66caa5e06678f334a2511bb7d703",
+      "gltfVersion": "2.0",
+      "generator": "Khronos glTF Blender I/O v5.3.43",
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodeCount": 250,
+      "meshCount": 125,
+      "skinCount": 0,
+      "jointCount": 0,
+      "materialCount": 10,
+      "imageCount": 1,
+      "targetEmptyCount": 62,
+      "vertexCount": 7628,
+      "triangleCount": 11160,
+      "materials": [
+        {
+          "name": "Mat_Chassis",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_Zone_thumb",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_KeyLegendAtlas",
+          "alphaMode": "BLEND",
+          "hasBaseColorTex": true
+        },
+        {
+          "name": "Mat_Zone_pinky",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_Zone_middle",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_Zone_ring",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_Zone_index",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_HomingRidge",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_Plate",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_Switch",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        }
+      ],
+      "images": [
+        {
+          "name": "key_legends_atlas",
+          "mimeType": "image/png",
+          "bufferView": 10,
+          "uri": null
+        }
+      ]
+    },
+    {
+      "id": "hands_ergonomic_rig",
+      "runtimePath": "public/models/hands_ergonomic_rig.glb",
+      "blendSource": "assets-src/blender/hands_ergonomic_rig.blend",
+      "buildScript": "assets-src/blender/build_hands.py",
+      "sizeBytes": 121372,
+      "sha256": "24e4c7128a9a8e7fd772b82f4e4803d6d9e2e6ccc646e37a7dd45abb0f9bd75f",
+      "gltfVersion": "2.0",
+      "generator": "Khronos glTF Blender I/O v5.3.43",
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodeCount": 37,
+      "meshCount": 2,
+      "skinCount": 2,
+      "jointCount": 32,
+      "materialCount": 12,
+      "imageCount": 0,
+      "targetEmptyCount": 0,
+      "vertexCount": 1860,
+      "triangleCount": 3592,
+      "materials": [
+        {
+          "name": "Mat_Hand_Skin",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_Hand_Nail",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_ZoneRing_lp",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_ZoneRing_lr",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_ZoneRing_lm",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_ZoneRing_li",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_ZoneRing_lt",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_ZoneRing_rp",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_ZoneRing_rr",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_ZoneRing_rm",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_ZoneRing_ri",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_ZoneRing_rt",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        }
+      ],
+      "images": []
+    }
+  ]
+}

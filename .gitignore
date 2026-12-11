@@ -12,6 +12,12 @@ desktop/*.local
 # Tauri and Rust
 desktop/src-tauri/target/
 desktop/src-tauri/*.rs.bk
+desktop/src-tauri/resources/backend/jre/
+desktop/src-tauri/resources/backend/*.jar
+
+# Playwright artifacts
+desktop/playwright-report/
+desktop/test-results/
 
 # Java and Maven
 backend/target/
