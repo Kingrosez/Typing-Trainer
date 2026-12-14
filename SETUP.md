@@ -335,12 +335,14 @@ cargo build --locked
 
 > **Windows Rust Test Harness Resolution (Fixed):** Previously, running Rust unit tests compiled into `[lib]` (`app_lib-*.exe`) crashed on Windows MinGW GNU with `0xc0000139` (`STATUS_ENTRYPOINT_NOT_FOUND`) because `tauri_build::build()` linked `.rsrc` (`ComCtl32 v6`) only via `rustc-link-arg-bins`. Unit/integration tests now reside in [`desktop/src-tauri/tests/backend_suite.rs`](desktop/src-tauri/tests/backend_suite.rs) with `[lib] test = false`, `[[bin]] test = false` in [`Cargo.toml`](desktop/src-tauri/Cargo.toml), and `cargo:rustc-link-arg-tests=` in [`build.rs`](desktop/src-tauri/build.rs), allowing standard `cargo test --locked` to pass cleanly (`17 passed; 0 failed`) alongside `cargo clippy --all-targets --locked -- -D warnings`.
 
-### Bundled Java 21 Runtime Staging (`T4`)
+### Bundled Java 21 Runtime & Windows MSI Installer (`T4`)
 
-Stage the Spring Boot JAR and stripped OpenJDK 21 `jlink` image (`desktop/src-tauri/resources/backend/`):
+Stage the Spring Boot JAR and stripped OpenJDK 21 `jlink` image (`desktop/src-tauri/resources/backend/`), then build the Windows `.msi` installer (Tauri CLI 2.x automatically downloads and hash-verifies WiX Toolset v3.14 if absent; when building with the `x86_64-pc-windows-gnu` Rust toolchain on Windows, ensure `C:\msys64\mingw64\bin` is on `PATH` so `dlltool.exe` resolves cleanly):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/windows/package-backend-jre.ps1
+$env:PATH = "C:\msys64\mingw64\bin;$env:PATH"
+npm --prefix desktop run tauri:build -- --bundles msi
 ```
 
 Verify:

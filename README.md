@@ -2,7 +2,7 @@
 
 An offline-first Windows desktop application for improving typing speed, accuracy, and consistency through structured lessons, timed tests, coding practice, games, and deterministic performance analytics.
 
-> **Status:** Implementation & Verification Complete Across Desktop/Backend/Frontend (Pending Physical Hardware Keyboard & Clean-VM WiX `.msi` Release Gates). Tauri 2 + Rust shell (single-instance mutex, JobObject supervision, `%LOCALAPPDATA%` JSON outbox, `jlink` Java 21 runtime staging), Spring Boot 3 / SQLite / Flyway `V1–V5`, React 19 UI across all 9 routes, imperative Three.js + local GLB 3D keyboard/hands (with 2D SVG fallback), and Playwright E2E are verified.
+> **Status:** Software, 3D Models (Keyboard, Hands, Trophy), Automated Tests, E2E & Windows `.msi` Installer Build Complete (Pending Clean-VM Install/Uninstall Lifecycle, Code Signing & Physical Hardware Keyboard Gates). Tauri 2 + Rust shell (single-instance mutex, JobObject supervision, `%LOCALAPPDATA%` JSON outbox, `jlink` Java 21 runtime + WiX v3.14 `.msi` bundle), Spring Boot 3 / SQLite / Flyway `V1–V5`, React 19 UI across all 9 routes, imperative Three.js + 3 local Blender 5.3.0 `.glb` assets (with 2D SVG fallbacks), and Playwright E2E are verified.
 
 ## Product goals
 
@@ -36,7 +36,7 @@ Beginners, students, touch-typing learners, professionals, and developers seekin
 - **Skill Drills:** 6 bundled category/weak-key drills plus custom UTF-8 drill creation, management, and execution persisted in SQLite (`V5`).
 - **Developer Mode:** Language-syntax tracks (TypeScript, Rust, Java, Python, SQL, PowerShell) plus custom snippet creation persisted in SQLite (`V5`).
 - **Typing Games:** Playable Meteor Descent, Ghost Typist, and Word Cascade arcade modes with persisted SQLite high scores (`V5`).
-- **Analytics & Achievements:** Historical WPM/accuracy trends, CSV export, weak-key metrics, deterministic recommendations, and 12 backend-evaluated milestones.
+- **Analytics & Achievements:** Historical WPM/accuracy trends, CSV export, weak-key metrics, deterministic recommendations, 12 backend-evaluated milestones, and an interactive metallic **3D Mastery Trophy** (`trophy_mastery.glb`, 6 tier palettes, `IdleRotate` & `CelebrateBounce` glTF animation clips) shared across Achievements, Lesson Results (`SCR-304`), and Typing Games.
 - **Settings & Offline Resilience:** Local profile display name, appearance themes (`Midnight Slate` / `Daylight Studio`), renderer selector (`auto` / `3d` / `2d`), daily practice goal, SQLite `VACUUM INTO` rotating backups, and `CL-04 Option 2` JSON outbox recovery.
 
 ## Approved Technology Stack
