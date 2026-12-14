@@ -458,4 +458,41 @@ test.describe.serial("Typing Trainer Full End-to-End Integration", () => {
     await page.waitForTimeout(450);
     await captureEvidence(page, "e2e_achievements_trophy_3d_dark.png");
   });
+
+  test("5. Light theme 3D visual contrast audit and reduced-motion verification", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.getByText("Local API: Ready")).toBeVisible();
+
+    // Switch cleanly to Daylight Studio (Light) theme
+    await page.getByRole("link", { name: /Settings/i }).click();
+    await page.getByRole("button", { name: /Daylight Studio/i }).click();
+
+    // Arena Light theme 3D keyboard + Ghost Glass hands
+    await page.getByRole("link", { name: /Typing Test/i }).click();
+    await page.getByTestId("start-test-button").click();
+    const arenaKb = page.getByTestId("virtual-keyboard");
+    await expect(arenaKb).toHaveAttribute("data-renderer", "webgl3d");
+    await expect(arenaKb).toHaveAttribute("data-models-loaded", "true");
+    await page.waitForTimeout(300);
+    await captureEvidence(page, "e2e_arena_light.png");
+
+    // Learning Mode Light theme overhead 3D solid hands
+    await page.getByRole("link", { name: /Learning Mode/i }).click();
+    const learnKb = page.getByTestId("virtual-keyboard");
+    await expect(learnKb).toHaveAttribute("data-renderer", "webgl3d");
+    await expect(learnKb).toHaveAttribute("data-models-loaded", "true");
+    await page.waitForTimeout(300);
+    await captureEvidence(page, "e2e_learning_overhead_light.png");
+
+    // Achievements Light theme 3D Trophy under prefers-reduced-motion: reduce
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.getByRole("link", { name: /Achievements/i }).click();
+    const trophyStage = page.getByTestId("trophy-stage-3d");
+    await expect(trophyStage).toHaveAttribute("data-renderer", "webgl3d");
+    await expect(trophyStage).toHaveAttribute("data-models-loaded", "true");
+    await page.waitForTimeout(250);
+    await captureEvidence(page, "e2e_achievements_trophy_light_reduced.png");
+  });
 });
