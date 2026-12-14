@@ -166,6 +166,64 @@
         }
       ],
       "images": []
+    },
+    {
+      "id": "trophy_mastery",
+      "runtimePath": "public/models/trophy_mastery.glb",
+      "blendSource": "assets-src/blender/trophy_mastery.blend",
+      "buildScript": "assets-src/blender/build_trophy.py",
+      "sizeBytes": 270252,
+      "sha256": "0ba347f38f0c4f843c98fdafbfb184c5e5f749bf5682252ef17cc251fef724ca",
+      "gltfVersion": "2.0",
+      "generator": "Khronos glTF Blender I/O v5.3.43",
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodeCount": 13,
+      "meshCount": 11,
+      "skinCount": 0,
+      "jointCount": 0,
+      "materialCount": 4,
+      "imageCount": 0,
+      "targetEmptyCount": 0,
+      "vertexCount": 6126,
+      "triangleCount": 11172,
+      "animations": [
+        {
+          "name": "IdleRotate",
+          "channels": 2,
+          "samplers": 2,
+          "durationSeconds": 6.0
+        },
+        {
+          "name": "CelebrateBounce",
+          "channels": 3,
+          "samplers": 3,
+          "durationSeconds": 1.6
+        }
+      ],
+      "materials": [
+        {
+          "name": "Mat_Trophy_Base",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_Trophy_Accent",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_Trophy_Metal",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        },
+        {
+          "name": "Mat_Trophy_Plaque",
+          "alphaMode": "OPAQUE",
+          "hasBaseColorTex": false
+        }
+      ],
+      "images": []
     }
   ]
 }

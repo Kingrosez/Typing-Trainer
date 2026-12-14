@@ -412,6 +412,11 @@ test.describe.serial("Typing Trainer Full End-to-End Integration", () => {
 
     await expect(page.getByTestId("lesson-stars-awarded")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("lesson-xp-awarded")).toBeVisible();
+    const lessonTrophy = page.getByTestId("trophy-stage-3d");
+    await expect(lessonTrophy).toBeVisible();
+    await expect(lessonTrophy).toHaveAttribute("data-renderer", "webgl3d");
+    await expect(lessonTrophy).toHaveAttribute("data-models-loaded", "true");
+    await page.waitForTimeout(300);
     await captureEvidence(page, "e2e_learning_results_dark.png");
 
     await page.getByRole("button", { name: /Curriculum Roadmap/i }).click();
@@ -422,7 +427,7 @@ test.describe.serial("Typing Trainer Full End-to-End Integration", () => {
     await expect(page.getByTestId("sidebar-xp-text")).toContainText("XP");
   });
 
-  test("4. Supporting Feature Modules: Skill Drills, Developer Mode, Typing Games, Analytics & Achievements", async ({
+  test("4. Supporting Feature Modules: Skill Drills, Developer Mode, Typing Games, Analytics & Achievements 3D Trophy", async ({
     page,
   }) => {
     await page.goto("/");
@@ -443,5 +448,14 @@ test.describe.serial("Typing Trainer Full End-to-End Integration", () => {
 
     await page.getByRole("link", { name: /Achievements/i }).click();
     await expect(page.getByTestId("achievements-count-badge")).toBeVisible();
+    const trophyStage = page.getByTestId("trophy-stage-3d");
+    await expect(trophyStage).toBeVisible();
+    await expect(trophyStage).toHaveAttribute("data-renderer", "webgl3d");
+    await expect(trophyStage).toHaveAttribute("data-models-loaded", "true");
+    await page.getByTestId("trophy-tier-btn-platinum").click();
+    await expect(trophyStage).toHaveAttribute("data-tier", "platinum");
+    await page.getByTestId("trophy-celebrate-btn").click();
+    await page.waitForTimeout(450);
+    await captureEvidence(page, "e2e_achievements_trophy_3d_dark.png");
   });
 });

@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { PageHeader } from "../components/layout/PageHeader";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "../components/ui/card";
 import { Button } from "../components/ui/button";
-import { ArrowLeft, Pause, Play, RotateCcw, Shield, Trophy } from "lucide-react";
+import { ArrowLeft, Pause, Play, RotateCcw, Shield } from "lucide-react";
 import { Stylized3DEmblem, VisualAssetBoundary, type EmblemVariant } from "../components/visuals";
+import { TrophyStage3D } from "../components/visuals/3d";
 import { gameService, type GameScoreDto } from "../services/api/featureServices";
 import { apiClient } from "../services/api/apiClient";
 import { useOptionalBackendHealth } from "../hooks/backendHealthContext";
@@ -261,7 +262,14 @@ export function TypingGames() {
 
             {gameOver && (
               <div className="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center gap-3 z-20">
-                <Trophy className="w-8 h-8 text-amber-400" />
+                <TrophyStage3D
+                  tier="gold"
+                  celebrateOnLoad={score > 0}
+                  unlocked={score > 0}
+                  sizeClassName="w-28 h-28"
+                  fallbackSize={56}
+                  label="Arcade game trophy"
+                />
                 <div className="text-lg font-bold">Final Score: {score}</div>
                 <div className="flex gap-2">
                   <Button size="sm" onClick={() => startGame(activeGame)}>

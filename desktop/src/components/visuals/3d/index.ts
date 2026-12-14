@@ -22,3 +22,10 @@ export { HandRigController } from './hands/HandRigController';
 export { FrameScheduler } from './animation/frameScheduler';
 export { typingVisualBridge } from './adapters/typingVisualBridge';
 export { VisualStage3D, type VisualStage3DProps } from './components/VisualStage3D';
+export { TrophyStage3D, type TrophyStage3DProps } from './components/TrophyStage3D';
+export {
+  TrophyStageRuntime,
+  TROPHY_TIER_PALETTES,
+  type TrophyTier,
+  type TrophyTierPalette,
+} from './runtime/TrophyStageRuntime';

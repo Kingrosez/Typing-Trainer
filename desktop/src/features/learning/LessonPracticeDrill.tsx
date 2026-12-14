@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
-import { VisualStage3D, typingVisualBridge } from "../../components/visuals/3d";
+import { VisualStage3D, TrophyStage3D, typingVisualBridge, type TrophyTier } from "../../components/visuals/3d";
 import { resolveKeyTarget } from "../../components/visuals";
 import type { LessonDetailResponse } from "../../services/api/featureServices";
 import { useTypingEngineStore } from "../typing-engine";
@@ -384,15 +384,39 @@ export function LessonPracticeDrill({
         <Card className="border border-border shadow-md">
           <CardHeader>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-primary">
-                  Lesson {lesson.lessonNumber} • {lesson.moduleId}
-                  {lesson.isCapstone ? " • CAPSTONE EXAM" : ""}
-                </span>
-                <CardTitle className="text-xl mt-1">{lesson.title}</CardTitle>
-                <CardDescription className="text-xs mt-0.5">
-                  Target: {lesson.targetWpm} WPM • Pass {lesson.passAccuracy}% • Mastery {lesson.masteryAccuracy}%
-                </CardDescription>
+              <div className="flex items-center gap-4">
+                {lastCompletion && (() => {
+                  const trophyTier: TrophyTier =
+                    lesson.isCapstone && lastCompletion.isPassed
+                      ? "platinum"
+                      : lastCompletion.starsEarned >= 3
+                        ? "gold"
+                        : lastCompletion.starsEarned === 2
+                          ? "silver"
+                          : "bronze";
+                  return (
+                    <div className="hidden sm:flex shrink-0 rounded-xl border border-border/60 bg-secondary/35 p-1">
+                      <TrophyStage3D
+                        tier={trophyTier}
+                        celebrateOnLoad={lastCompletion.isPassed}
+                        unlocked={lastCompletion.isPassed}
+                        sizeClassName="w-24 h-24"
+                        fallbackSize={56}
+                        label={`${trophyTier} trophy for Lesson ${lesson.lessonNumber}`}
+                      />
+                    </div>
+                  );
+                })()}
+                <div>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-primary">
+                    Lesson {lesson.lessonNumber} • {lesson.moduleId}
+                    {lesson.isCapstone ? " • CAPSTONE EXAM" : ""}
+                  </span>
+                  <CardTitle className="text-xl mt-1">{lesson.title}</CardTitle>
+                  <CardDescription className="text-xs mt-0.5">
+                    Target: {lesson.targetWpm} WPM • Pass {lesson.passAccuracy}% • Mastery {lesson.masteryAccuracy}%
+                  </CardDescription>
+                </div>
               </div>
 
               {lastCompletion && (

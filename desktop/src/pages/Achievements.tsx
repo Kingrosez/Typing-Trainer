@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import { PageHeader } from "../components/layout/PageHeader";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "../components/ui/card";
 import { Stylized3DEmblem, VisualAssetBoundary, type EmblemVariant } from "../components/visuals";
+import { TrophyStage3D, TROPHY_TIER_PALETTES, type TrophyTier } from "../components/visuals/3d";
+import { Button } from "../components/ui/button";
 import { achievementsService, type AchievementDto } from "../services/api/featureServices";
 import { apiClient } from "../services/api/apiClient";
 import { useOptionalBackendHealth } from "../hooks/backendHealthContext";
-import { CheckCircle2, Lock } from "lucide-react";
+import { CheckCircle2, Lock, Sparkles } from "lucide-react";
 
 interface AchievementVisualItem {
   backendId: string;
@@ -73,6 +75,8 @@ export function Achievements() {
   const [unlockedSummary, setUnlockedSummary] = useState<{ unlocked: number; total: number } | null>(
     null
   );
+  const [selectedTier, setSelectedTier] = useState<TrophyTier>("gold");
+  const [celebrateKey, setCelebrateKey] = useState(0);
 
   useEffect(() => {
     if (!apiClient.isConnected() && backendHealth?.state !== "Online") {
@@ -120,6 +124,70 @@ export function Achievements() {
           </div>
         }
       />
+
+      {/* Interactive 3D Mastery Trophy Showcase (Blender glTF + PBR + CelebrateBounce clip) */}
+      <Card className="border border-border bg-gradient-to-br from-card via-card to-secondary/35 shadow-sm overflow-hidden">
+        <CardContent className="p-5 flex flex-col md:flex-row items-center gap-6">
+          <div className="shrink-0 rounded-2xl border border-border/70 bg-secondary/40 p-2 shadow-inner">
+            <TrophyStage3D
+              tier={selectedTier}
+              celebrateKey={celebrateKey}
+              sizeClassName="w-44 h-44"
+              fallbackSize={96}
+              label={`${TROPHY_TIER_PALETTES[selectedTier].label} 3D Mastery Trophy`}
+            />
+          </div>
+          <div className="flex-1 space-y-3 text-center md:text-left">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                3D Trophy Viewer • Offline GLB
+              </span>
+              <span className="text-[11px] font-mono text-muted-foreground">
+                Tier: {TROPHY_TIER_PALETTES[selectedTier].label}
+              </span>
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-foreground">Mastery Trophy Collection</h2>
+              <p className="text-xs text-muted-foreground mt-0.5 max-w-xl">
+                Inspect your stylized metallic trophy tiers rendered locally via Three.js PBR with embedded turntable and celebration animation clips. All milestone unlocks remain authoritatively computed in SQLite.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5">
+              {(["bronze", "silver", "gold", "streak", "specialist", "platinum"] as TrophyTier[]).map(
+                (tier) => (
+                  <button
+                    key={tier}
+                    type="button"
+                    onClick={() => {
+                      setSelectedTier(tier);
+                      setCelebrateKey((k) => k + 1);
+                    }}
+                    data-testid={`trophy-tier-btn-${tier}`}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer ${
+                      selectedTier === tier
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-secondary/60 text-foreground border-border hover:border-primary/40"
+                    }`}
+                  >
+                    {TROPHY_TIER_PALETTES[tier].label}
+                  </button>
+                )
+              )}
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => setCelebrateKey((k) => k + 1)}
+                data-testid="trophy-celebrate-btn"
+                className="ml-1"
+              >
+                <Sparkles className="w-3.5 h-3.5 mr-1 text-amber-500" />
+                Celebrate
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {SHOWCASE_TIERS.map((ach) => {
