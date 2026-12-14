@@ -9,6 +9,26 @@ export function useKeyboardShortcuts() {
   const { toggleTheme } = useTheme();
 
   useEffect(() => {
+    // GAP-13 & OPT-KBD-CTRL-PF: Capture-phase protection prevents F5, Ctrl+R, Shift+F5,
+    // and Ctrl+Shift+R browser reloads plus native Ctrl+P (Print) and Ctrl+F (Find) dialogs
+    // without calling stopPropagation(), so active arenas (>10s confirmation) and result
+    // screens still handle allowed accelerators normally.
+    const handleReloadCapture = (e: KeyboardEvent) => {
+      const hasCtrlOrMeta = e.ctrlKey || e.metaKey;
+      const lowerKey = e.key.toLowerCase();
+      const isBrowserReload =
+        e.key === "F5" ||
+        (hasCtrlOrMeta && !e.altKey && lowerKey === "r");
+      const isNativePrintOrFind =
+        hasCtrlOrMeta &&
+        !e.altKey &&
+        !e.shiftKey &&
+        (lowerKey === "p" || lowerKey === "f");
+      if (isBrowserReload || isNativePrintOrFind) {
+        e.preventDefault();
+      }
+    };
+
     const handleKeyDown = (e: KeyboardEvent) => {
       // Check if user is actively typing inside an input, textarea, or contentEditable element,
       // or if an accessible modal dialog is currently open
@@ -110,7 +130,11 @@ export function useKeyboardShortcuts() {
       }
     };
 
+    window.addEventListener("keydown", handleReloadCapture, { capture: true });
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleReloadCapture, { capture: true });
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [navigate, toggleSidebar, toggleCommandPalette, toggleTheme, toggleZenMode]);
 }

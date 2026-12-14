@@ -89,9 +89,9 @@ impl JobObject {
         }
     }
 
-    pub fn assign_process(&self, process_handle: RawHandle) -> Result<(), String> {
+    pub(crate) fn assign_process(&self, process_handle: RawHandle) -> Result<(), String> {
         unsafe {
-            let res = AssignProcessToJobObject(self.handle, process_handle as *mut c_void);
+            let res = AssignProcessToJobObject(self.handle, process_handle);
             if res == 0 {
                 return Err("Failed to assign child process to Windows Job Object".to_string());
             }

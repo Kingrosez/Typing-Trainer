@@ -1,6 +1,7 @@
 package com.typingtrainer.typing.controller;
 
 import com.typingtrainer.common.response.PagedResponse;
+import com.typingtrainer.typing.dto.SessionSubmissionOutcome;
 import com.typingtrainer.typing.dto.TypingSessionResponse;
 import com.typingtrainer.typing.dto.TypingSessionSubmissionRequest;
 import com.typingtrainer.typing.service.TypingSessionService;
@@ -41,7 +42,8 @@ public class TypingSessionController {
     public ResponseEntity<TypingSessionResponse> submitSession(
             @Valid @RequestBody TypingSessionSubmissionRequest request
     ) {
-        TypingSessionResponse response = typingSessionService.submitSession(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        SessionSubmissionOutcome outcome = typingSessionService.submitSessionWithOutcome(request);
+        HttpStatus status = outcome.created() ? HttpStatus.CREATED : HttpStatus.OK;
+        return ResponseEntity.status(status).body(outcome.response());
     }
 }

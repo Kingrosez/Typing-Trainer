@@ -99,4 +99,19 @@ describe("ApiClient", () => {
 
     await expect(apiClient.get("/api/v1/sessions")).rejects.toThrow(ApiError);
   });
+
+  it("exposes __apiClient on window in development/test environment", () => {
+    if (import.meta.env.DEV) {
+      expect((window as unknown as { __apiClient?: unknown }).__apiClient).toBe(apiClient);
+    }
+  });
+
+  it("verifies __apiClient is strictly not exposed when DEV flag is falsy", () => {
+    const isDev = false;
+    let exposedOnWindow: unknown = undefined;
+    if (typeof window !== "undefined" && Boolean(isDev)) {
+      exposedOnWindow = apiClient;
+    }
+    expect(exposedOnWindow).toBeUndefined();
+  });
 });

@@ -13,6 +13,8 @@ import java.util.UUID;
 @Repository
 public interface KeyTelemetryRepository extends JpaRepository<KeyTelemetryEntity, UUID> {
 
+    List<KeyTelemetryEntity> findBySessionId(String sessionId);
+
     @Query("SELECT DISTINCT t.keyChar FROM KeyTelemetryEntity t WHERE t.recordedAt >= :cutoffDate")
     List<String> findObservedKeysSince(@Param("cutoffDate") Instant cutoffDate);
 

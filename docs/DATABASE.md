@@ -61,6 +61,10 @@ backend/src/main/resources/db/migration/
 | Version | Script Name | Description | Status |
 |---|---|---|:---:|
 | **V1** | `V1__create_initial_schema.sql` | Initial schema: `typing_sessions` and `user_settings` tables | **Applied** |
+> [!WARNING]
+> [!IMPORTANT]
+> **Deprecated Historical Copy:** This file under `docs/DATABASE.md` is superseded by the canonical root [../DATABASE.md](../DATABASE.md). Its `V2–V6` roadmap table and `IndexedDB` outbox references are historical; the active implementation uses Flyway `V1–V5`, canonical `%LOCALAPPDATA%\TypingTrainer\data\typing-trainer.db`, and the `CL-04 Option 2` Rust outbox in `desktop/src-tauri/src/backend/outbox.rs`.
+
 | **V2** | `V2__add_session_indexes_and_stats.sql` | Planned: Performance indexes on `completed_at` and `gross_wpm` | Planned (Phase 2) |
 | **V3** | `V3__create_curriculum_schema.sql` | Planned: Learning modules, lessons, and exercise progress | Planned (Phase 5) |
 | **V4** | `V4__create_drills_schema.sql` | Planned: Skill drills and character error tracking | Planned (Phase 6) |

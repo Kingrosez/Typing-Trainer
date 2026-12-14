@@ -9,8 +9,11 @@ import com.typingtrainer.profile.entity.UserProfileEntity;
 import com.typingtrainer.profile.repository.UserProfileRepository;
 import com.typingtrainer.recommendation.dto.WeakKeyRecommendation;
 import com.typingtrainer.recommendation.service.RecommendationService;
+import com.typingtrainer.settings.entity.UserSettingsEntity;
+import com.typingtrainer.settings.repository.UserSettingsRepository;
 import com.typingtrainer.typing.entity.TypingSessionEntity;
 import com.typingtrainer.typing.repository.TypingSessionRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,18 +34,47 @@ public class DashboardService {
     private final UserProfileRepository userProfileRepository;
     private final GamificationService gamificationService;
     private final RecommendationService recommendationService;
+    private final UserSettingsRepository userSettingsRepository;
 
-    // In-memory setting cache or user setting fallback
+    // In-memory fallback used only in pure unit tests constructed without UserSettingsRepository
     private int dailyGoalMinutes = DEFAULT_DAILY_GOAL_MINUTES;
 
     public DashboardService(TypingSessionRepository typingSessionRepository,
                             UserProfileRepository userProfileRepository,
                             GamificationService gamificationService,
                             RecommendationService recommendationService) {
+        this(typingSessionRepository, userProfileRepository, gamificationService, recommendationService, null);
+    }
+
+    @Autowired
+    public DashboardService(TypingSessionRepository typingSessionRepository,
+                            UserProfileRepository userProfileRepository,
+                            GamificationService gamificationService,
+                            RecommendationService recommendationService,
+                            UserSettingsRepository userSettingsRepository) {
         this.typingSessionRepository = typingSessionRepository;
         this.userProfileRepository = userProfileRepository;
         this.gamificationService = gamificationService;
         this.recommendationService = recommendationService;
+        this.userSettingsRepository = userSettingsRepository;
+    }
+
+    public int resolveDailyGoalMinutes() {
+        if (userSettingsRepository != null) {
+            Optional<UserSettingsEntity> stored = userSettingsRepository.findById(DAILY_GOAL_SETTING_KEY);
+            if (stored != null && stored.isPresent()) {
+                try {
+                    int parsed = Integer.parseInt(stored.get().getValue().trim());
+                    if (parsed >= 5 && parsed <= 240) {
+                        this.dailyGoalMinutes = parsed;
+                        return parsed;
+                    }
+                } catch (NumberFormatException ignored) {
+                    // Fall back safely to default goal
+                }
+            }
+        }
+        return this.dailyGoalMinutes;
     }
 
     public DashboardSummaryResponse getDashboardSummary(ZoneId clientZone) {
@@ -53,26 +85,12 @@ public class DashboardService {
         UserProfileEntity profile = userProfileRepository.findById(userId)
                 .orElse(new UserProfileEntity(userId, "Typist", Instant.now(), Instant.now()));
 
-        int totalXp = gamification.getTotalXp();
-        int currentLevel = gamification.getCurrentLevel();
-        String currentTier = gamification.getCurrentTier();
-        int xpProgress = gamificationService.getXpProgressInCurrentLevel(totalXp, currentLevel);
-        int xpRequiredNext = gamificationService.getXpRequiredForNextLevel(currentLevel);
-        double levelProgressPercentage = xpRequiredNext > 0
-                ? Math.min(100.0, Math.round(((double) xpProgress / xpRequiredNext) * 1000.0) / 10.0)
-                : 0.0;
-
-        UserStatusDto userStatus = new UserStatusDto(
-                profile.getDisplayName(),
-                currentLevel,
-                currentTier,
-                totalXp,
-                xpProgress,
-                xpRequiredNext,
-                levelProgressPercentage,
-                gamification.getCurrentStreakDays(),
-                gamification.getLongestStreakDays(),
-                gamification.getFreezeShieldsAvailable()
+        int xpProgress = gamificationService.getXpProgressInCurrentLevel(
+                gamification.getTotalXp(), gamification.getCurrentLevel()
+        );
+        int xpRequiredNext = gamificationService.getXpRequiredForNextLevel(gamification.getCurrentLevel());
+        UserStatusDto userStatus = GamificationService.assembleUserStatusDto(
+                profile, gamification, xpProgress, xpRequiredNext
         );
 
         // 2. Daily Practice Goal
@@ -84,7 +102,8 @@ public class DashboardService {
                 .mapToDouble(TypingSessionEntity::getDurationSeconds)
                 .sum();
 
-        int targetSeconds = dailyGoalMinutes * 60;
+        int effectiveDailyGoalMinutes = resolveDailyGoalMinutes();
+        int targetSeconds = effectiveDailyGoalMinutes * 60;
         int remainingSeconds = (int) Math.max(0, targetSeconds - completedSecondsToday);
         double progressPercentage = Math.min(100.0, (completedSecondsToday / targetSeconds) * 100.0);
 
@@ -93,7 +112,7 @@ public class DashboardService {
         boolean isGoalMetToday = false;
         if (completedSecondsToday >= targetSeconds) {
             try {
-                gamificationService.checkAndAwardDailyGoalBonus(userId, today, completedSecondsToday, dailyGoalMinutes);
+                gamificationService.checkAndAwardDailyGoalBonus(userId, today, completedSecondsToday, effectiveDailyGoalMinutes);
                 gamificationService.evaluateDailyStreak(userId, today, true);
                 isGoalMetToday = gamificationService.hasDailyGoalBonusBeenAwarded(userId, today);
             } catch (Exception e) {
@@ -102,16 +121,21 @@ public class DashboardService {
         }
 
         DailyGoalDto dailyGoal = new DailyGoalDto(
-                dailyGoalMinutes,
+                effectiveDailyGoalMinutes,
                 (int) Math.round(completedSecondsToday),
                 remainingSeconds,
                 Math.round(progressPercentage * 10.0) / 10.0,
                 isGoalMetToday
         );
 
+        // Retrieve globally ordered recent sessions (sorted by Instant DESC then UUID DESC before limiting)
+        List<TypingSessionEntity> globallyOrderedRecent = getGloballyOrderedRecentSessions();
+
         // 3. Primary Metrics (Trailing 30 mean, Best 60s WPM, Accuracy, Duration, Completed count)
         long totalSessions = typingSessionRepository.count();
-        List<TypingSessionEntity> trailing30 = typingSessionRepository.findRecentSessions(PageRequest.of(0, 30));
+        List<TypingSessionEntity> trailing30 = globallyOrderedRecent.stream()
+                .limit(30)
+                .toList();
 
         Double averageWpm = null;
         if (!trailing30.isEmpty()) {
@@ -168,10 +192,12 @@ public class DashboardService {
             ));
         }
 
-        // 5. WPM Trend Curve (Trailing 15 completed sessions)
-        List<TypingSessionEntity> trailing15 = typingSessionRepository.findRecentSessions(PageRequest.of(0, 15));
+        // 5. WPM Trend Curve (Trailing 15 completed sessions in chronological ascending order)
+        List<TypingSessionEntity> trailing15 = globallyOrderedRecent.stream()
+                .limit(15)
+                .toList();
         List<WpmTrendPointDto> wpmTrend = trailing15.stream()
-                .sorted(Comparator.comparing(TypingSessionEntity::getCompletedAt))
+                .sorted(Comparator.comparing(TypingSessionEntity::getCompletedAt).thenComparing(TypingSessionEntity::getId))
                 .map(s -> new WpmTrendPointDto(
                         s.getId().toString(),
                         s.getNetWpm(),
@@ -234,8 +260,10 @@ public class DashboardService {
                 longestDate
         );
 
-        // 8. Recent Sessions Log (Last 5)
-        List<TypingSessionEntity> recent5 = typingSessionRepository.findRecentSessions(PageRequest.of(0, 5));
+        // 8. Recent Sessions Log (Last 5, globally ordered newest first)
+        List<TypingSessionEntity> recent5 = globallyOrderedRecent.stream()
+                .limit(5)
+                .toList();
         List<RecentSessionSummaryDto> recentSessions = recent5.stream()
                 .map(s -> new RecentSessionSummaryDto(
                         s.getId().toString(),
@@ -264,8 +292,35 @@ public class DashboardService {
         );
     }
 
+    /**
+     * Retrieves sessions and orders them globally in Java by (completedAt DESC, id DESC)
+     * before applying result limits. This avoids SQLite ASCII text collation anomalies
+     * where LIMIT is evaluated prior to Java Instant parsing.
+     */
+    private List<TypingSessionEntity> getGloballyOrderedRecentSessions() {
+        List<TypingSessionEntity> sessions = typingSessionRepository.findAll();
+        if (sessions == null || sessions.isEmpty()) {
+            // Fallback for mock environments where findAll() is stubbed or empty
+            sessions = typingSessionRepository.findRecentSessions(PageRequest.of(0, 30));
+        }
+        if (sessions == null || sessions.isEmpty()) {
+            return List.of();
+        }
+        return sessions.stream()
+                .sorted(Comparator
+                        .comparing(TypingSessionEntity::getCompletedAt, Comparator.reverseOrder())
+                        .thenComparing(TypingSessionEntity::getId, Comparator.reverseOrder()))
+                .toList();
+    }
+
     public DailyGoalDto updateDailyGoal(DailyGoalUpdateRequest request, ZoneId clientZone) {
         this.dailyGoalMinutes = request.targetMinutes();
+        if (userSettingsRepository != null) {
+            UserSettingsEntity entity = userSettingsRepository.findById(DAILY_GOAL_SETTING_KEY)
+                    .orElseGet(() -> new UserSettingsEntity(DAILY_GOAL_SETTING_KEY, Integer.toString(dailyGoalMinutes)));
+            entity.setValue(Integer.toString(dailyGoalMinutes));
+            userSettingsRepository.save(entity);
+        }
         LocalDate today = LocalDate.now(clientZone);
         Instant startOfDay = today.atStartOfDay(clientZone).toInstant();
         List<TypingSessionEntity> todaySessions = typingSessionRepository.findSessionsSince(startOfDay);

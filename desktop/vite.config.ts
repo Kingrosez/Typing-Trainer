@@ -8,6 +8,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  assetsInclude: ['**/*.glb', '**/*.gltf'],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -34,6 +35,7 @@ export default defineConfig({
           vendor: ['react', 'react-dom'],
           charts: ['recharts'],
           tauri: ['@tauri-apps/api', '@tauri-apps/plugin-opener'],
+          three: ['three'],
         },
       },
     },

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { SidebarGroup } from "./SidebarGroup";
 import { SidebarNavigationItem } from "./SidebarNavigationItem";
+import { useShellStore } from "../../store/useShellStore";
 
 interface SidebarProps {
   isCollapsed: boolean;
@@ -22,6 +23,20 @@ interface SidebarProps {
 }
 
 export function Sidebar({ isCollapsed, onToggleCollapse }: SidebarProps) {
+  const userStatus = useShellStore((s) => s.userStatus);
+  const currentLevel = userStatus?.currentLevel ?? 1;
+  const currentTier = userStatus?.currentTier ?? "Novice";
+  const streakDays = userStatus?.currentStreakDays ?? 0;
+  const xpProgress = userStatus?.xpProgressInLevel ?? 0;
+  const xpNext = userStatus?.xpRequiredForNextLevel ?? 100;
+  const xpPct = Math.min(
+    100,
+    Math.max(
+      0,
+      userStatus?.levelProgressPercentage ??
+        (xpNext > 0 ? Math.round((xpProgress / xpNext) * 100) : 0)
+    )
+  );
   return (
     <aside
       className={`flex flex-col h-full border-r border-border bg-card transition-all duration-200 ease-in-out select-none shrink-0 z-40 ${
@@ -115,38 +130,46 @@ export function Sidebar({ isCollapsed, onToggleCollapse }: SidebarProps) {
         </SidebarGroup>
       </nav>
 
-      {/* User Progress & Streak Card (D1 Section 2.2) */}
+      {/* User Progress & Streak Card (D1 Section 2.2 - GAP-12 Live Sync) */}
       <div className="p-2 border-t border-border bg-card/60">
         {!isCollapsed ? (
-          <div className="p-2.5 rounded-lg bg-secondary/60 border border-border/80 mb-2 space-y-2">
+          <div
+            className="p-2.5 rounded-lg bg-secondary/60 border border-border/80 mb-2 space-y-2"
+            data-testid="sidebar-user-progress"
+          >
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-1.5">
                 <div className="flex items-center justify-center w-5 h-5 rounded-full bg-primary/20 text-primary">
                   <Award className="w-3 h-3" />
                 </div>
-                <span className="text-xs font-semibold text-foreground">
-                  Level 1 • Novice
+                <span className="text-xs font-semibold text-foreground" data-testid="sidebar-level-tier">
+                  Level {currentLevel} • {currentTier}
                 </span>
               </div>
               <div
                 className="flex items-center space-x-1 px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground font-mono text-[11px] font-medium"
-                title="Daily practice streak unstarted"
+                title={streakDays > 0 ? `${streakDays}-day practice streak` : "Daily practice streak unstarted"}
+                data-testid="sidebar-streak"
               >
-                <Flame className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>0d</span>
+                <Flame
+                  className={`w-3.5 h-3.5 ${streakDays > 0 ? "text-amber-500" : "text-muted-foreground"}`}
+                />
+                <span>{streakDays}d</span>
               </div>
             </div>
 
             {/* XP Progress Bar */}
             <div className="space-y-1">
               <div className="flex items-center justify-between text-[10px] text-muted-foreground font-mono">
-                <span>XP: 0 / 100</span>
-                <span>0%</span>
+                <span data-testid="sidebar-xp-text">
+                  XP: {xpProgress} / {xpNext}
+                </span>
+                <span>{Math.round(xpPct)}%</span>
               </div>
               <div className="w-full h-1.5 rounded-full bg-muted overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-primary/40 transition-all duration-300"
-                  style={{ width: "0%" }}
+                  className="h-full rounded-full bg-primary transition-all duration-300"
+                  style={{ width: `${xpPct}%` }}
                 />
               </div>
             </div>
@@ -154,14 +177,14 @@ export function Sidebar({ isCollapsed, onToggleCollapse }: SidebarProps) {
         ) : (
           <div
             className="flex flex-col items-center justify-center py-2 mb-2 space-y-1 text-center"
-            title="Level 1 Novice • 0d streak (0% XP)"
+            title={`Level ${currentLevel} ${currentTier} • ${streakDays}d streak (${Math.round(xpPct)}% XP)`}
           >
             <div className="flex items-center justify-center w-8 h-8 rounded-full bg-secondary text-muted-foreground border border-border">
-              <Flame className="w-4 h-4 text-muted-foreground" />
+              <Flame
+                className={`w-4 h-4 ${streakDays > 0 ? "text-amber-500" : "text-muted-foreground"}`}
+              />
             </div>
-            <span className="text-[10px] font-mono text-muted-foreground">
-              0d
-            </span>
+            <span className="text-[10px] font-mono text-muted-foreground">{streakDays}d</span>
           </div>
         )}
 

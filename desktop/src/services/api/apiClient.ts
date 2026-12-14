@@ -116,3 +116,8 @@ export class ApiError extends Error {
 }
 
 export const apiClient = new ApiClient();
+
+// Expose on window strictly in development and test environments; never in production
+if (typeof window !== "undefined" && Boolean(import.meta.env?.DEV)) {
+  (window as unknown as { __apiClient?: ApiClient }).__apiClient = apiClient;
+}

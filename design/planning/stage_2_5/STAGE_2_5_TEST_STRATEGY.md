@@ -148,7 +148,7 @@ File: `desktop/src/features/learning-mode/__tests__/curriculumProgression.test.t
 - **TC-LEA-02: 1-Star Fail Boundary:** Accuracy $89.9\% \rightarrow 0\text{ Stars}$. Lesson marked failed; Lesson $i+1$ remains locked.
 - **TC-LEA-03: 2-Star Competent Threshold:** Accuracy $95.0\%$ + Target WPM met $\rightarrow 2\text{ Stars}$.
 - **TC-LEA-04: 3-Star Mastery Threshold:** Accuracy $98.0\%$ + Target WPM met $\rightarrow 3\text{ Stars}$.
-- **TC-LEA-05: Module Capstone Gate:** Module 1 Lesson 8 capstone requires $\ge 95\%$ accuracy to unlock Module 2 Lesson 1.
+- **TC-LEA-05: Module Capstone Gate (`M4-PO-06`):** Module Capstones (`08`, `16`, `24`, `32`) require **$\ge 2\text{ Stars}$ ($\ge 95\%$ accuracy AND speed $\ge WPM_{target}$)** to set `capstonePassed = true` / `is_completed = true` and unlock Module $N+1$; 1-star or speed-short Capstone attempts remain `is_completed = false` with Module $N+1$ locked.
 - **TC-LEA-06: Recovery on Replay:** Replaying a 3-star lesson and scoring 1 star preserves the existing 3-star rating in SQLite.
 
 ### 5.2 Developer Mode Chunking & File Validation (D7)

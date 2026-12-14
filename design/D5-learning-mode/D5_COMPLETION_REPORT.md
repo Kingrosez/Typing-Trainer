@@ -137,7 +137,7 @@ All findings identified during the D5 delivery audit have been rigorously resolv
 |---|---|---|---|
 | **Design Specification** | 32-lesson curriculum roadmap, UI cards, lesson briefings, 5 exercise stages, mastery scorecards, and ergonomic guidelines. | **VERIFIED** | Antigravity Design Phase (Approved) |
 | **Mathematical Calculation** | Base XP formula, D3 accuracy multipliers, additive milestone bonuses, rounding order, and 5 worked examples. | **VERIFIED** | Antigravity Design Phase (Approved) |
-| **Runtime Implementation Behavior** | Tauri/Rust WebView2 accelerator suppression, SQLite transactional locking, and offline IndexedDB sync. | **AWAITING CLAUDE CODE IMPLEMENTATION & TESTING** | Implementation Phase (Claude Code) |
+| **Runtime Implementation Behavior** | Tauri/Rust WebView2 suppression, SQLite transactional locking, and offline retry queue *(historically noted as IndexedDB; superseded by `CL-04 Option 2` Rust AppData JSON outbox, unimplemented)*. | **AWAITING IMPLEMENTATION & TESTING** | Implementation Phase |
 
 ---
 
@@ -145,8 +145,9 @@ All findings identified during the D5 delivery audit have been rigorously resolv
 
 1. **Figma Starter Plan Rate Limits Accepted:**
    - The Starter plan's 3-page limit and MCP tool call ceilings are respected. Page 3 master frames serve as the official visual and spatial design source of truth.
-2. **Hand-Visualization Technology Decision (`PO-253-02` Reconciled `2026-11-30`):**
-   - Earlier D2/D5 proposals referencing Meshy AI / Blender 3D WebGL meshes are **superseded for Learning Mode planning by `PO-253-02` Option A (`APPROVED FOR DESIGN AND TECHNICAL PLANNING`)**: React + semantic multi-layer SVG anatomical hand visualization synchronized with `VirtualKeyboard` (zero Three.js, React Three Fiber, Rive/Lottie, or raster sprite packages; implementation remains **not authorized**).
+2. **Hand-Visualization Technology Decision (`PO-253-02` Reconciled `2026-11-30` & Narrowly Superseded `2026-12-08`):**
+   - Historical `2026-11-30` baseline: Earlier D2/D5 proposals referencing Meshy AI / Blender 3D WebGL meshes were initially superseded for Learning Mode planning by `PO-253-02` Option A (React + semantic SVG).
+   - Subsequent approved `2026-12-08` 3D integration: The Product Owner narrowly superseded SVG-only rendering with imperative `Three.js` + local Blender `.glb` models (`keyboard_60_ansi.glb`, `hands_ergonomic_rig.glb`), keeping SVG assets as automatic 2D fallback (`CUR-03 Bundle 1`, `CUR-02 Alt A`). Stage 2.5.3 Steps 2–4 remain `NOT AUTHORIZED`.
 
 ---
 

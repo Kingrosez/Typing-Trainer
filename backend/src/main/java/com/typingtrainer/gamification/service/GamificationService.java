@@ -1,5 +1,6 @@
 package com.typingtrainer.gamification.service;
 
+import com.typingtrainer.dashboard.dto.DashboardSummaryResponse.UserStatusDto;
 import com.typingtrainer.gamification.entity.UserGamificationEntity;
 import com.typingtrainer.gamification.entity.UserRewardLedgerEntity;
 import com.typingtrainer.gamification.repository.UserGamificationRepository;
@@ -162,6 +163,45 @@ public class GamificationService {
             cumulativeXpBefore += getXpRequiredForNextLevel(l);
         }
         return Math.max(0, totalXp - cumulativeXpBefore);
+    }
+
+    public static UserStatusDto assembleUserStatusDto(
+            UserProfileEntity profile,
+            UserGamificationEntity gamification,
+            int xpProgress,
+            int xpRequiredNext
+    ) {
+        double levelProgressPercentage = xpRequiredNext > 0
+                ? Math.min(100.0, Math.round(((double) xpProgress / xpRequiredNext) * 1000.0) / 10.0)
+                : 0.0;
+
+        return new UserStatusDto(
+                profile.getDisplayName(),
+                gamification.getCurrentLevel(),
+                gamification.getCurrentTier(),
+                gamification.getTotalXp(),
+                xpProgress,
+                xpRequiredNext,
+                levelProgressPercentage,
+                gamification.getCurrentStreakDays(),
+                gamification.getLongestStreakDays(),
+                gamification.getFreezeShieldsAvailable()
+        );
+    }
+
+    public UserStatusDto buildUserStatus(UserProfileEntity profile, UserGamificationEntity gamification) {
+        int totalXp = gamification.getTotalXp();
+        int currentLevel = gamification.getCurrentLevel();
+        int xpProgress = getXpProgressInCurrentLevel(totalXp, currentLevel);
+        int xpRequiredNext = getXpRequiredForNextLevel(currentLevel);
+        return assembleUserStatusDto(profile, gamification, xpProgress, xpRequiredNext);
+    }
+
+    public UserStatusDto getUserStatus(UUID userId) {
+        UserGamificationEntity gamification = getOrCreateGamification(userId);
+        UserProfileEntity profile = userProfileRepository.findById(userId)
+                .orElse(new UserProfileEntity(userId, "Typist", Instant.now(), Instant.now()));
+        return buildUserStatus(profile, gamification);
     }
 
     public String getTierForLevel(int level) {

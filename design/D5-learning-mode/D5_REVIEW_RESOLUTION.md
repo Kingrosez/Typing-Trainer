@@ -32,7 +32,7 @@ Following the initial delivery of **Phase D5: Learning Mode & Touch-Typing Curri
      - *Module 4: Numbers, Shift & Symbols (Lessons 25–32)* $\rightarrow$ Target Keys: `1–0`, Left/Right `Shift`, common symbols, culminating in Grand Capstone Lesson 32.
   3. **Strict Separation of Lesson Completion vs. Module Mastery:**
      - *Standard Lessons (01–07, 09–15, 17–23, 25–31):* Achieving $\ge 1\text{ Star}$ ($\ge 90.0\%$ accuracy) satisfies the lesson completion condition and unlocks the immediately subsequent lesson.
-     - *Module Capstone Assessments (08, 16, 24, 32):* Achieving 1 Star ($90.0–94.9\%$ accuracy or failing speed) logs a valid lesson completion record, but **explicitly FAILS the Module Mastery gate** and **does NOT unlock the next module**. Module Mastery and subsequent module unlocking strictly require **$\ge 2\text{ Stars}$** ($\ge 95.0\%$ accuracy AND meeting module target WPM: 20/30/40/50 WPM).
+     - *Module Capstone Assessments (08, 16, 24, 32) (`M4-PO-06` Reconciled):* Achieving 1 Star ($90.0–94.9\%$ accuracy or failing speed) logs the attempt in `lesson_attempts` with `best_stars` tracked monotonically, **keeps `is_passed = false` and `learning_progress.is_completed = false`**, **explicitly FAILS the Module Mastery gate**, and **does NOT unlock the next module**. Capstone completion (`is_completed = true`), Module Mastery (`+150 XP`), and subsequent module unlocking strictly require **$\ge 2\text{ Stars}$** ($\ge 95.0\%$ accuracy AND meeting module target WPM: 20/30/40/50 WPM).
      - *Accidental Unlock Prevention:* Unlocking Module $N+1$ evaluates `module_progress.mastery_certified = TRUE`, which cannot be granted by a 1-star capstone result.
   4. **Deterministic Progression & Retake Rules:** A completed lesson can be retaken at any time. Retakes update best accuracy and speed monotonically, award active typing practice time toward daily goals, and award base effort XP, but never downgrade earned stars or re-lock previously unlocked content.
 
@@ -53,7 +53,7 @@ Following the initial delivery of **Phase D5: Learning Mode & Touch-Typing Curri
        - $\text{Accuracy} \ge 98.0\%$ **AND** $\text{Net WPM} \ge \text{Target WPM} \implies \mathbf{3\text{ Stars}}$ (Mastery Certified; Next Module Unlocked + Milestone Badge).
        - $\text{Accuracy} \ge 95.0\%$ **AND** $\text{Net WPM} \ge \text{Target WPM} \implies \mathbf{2\text{ Stars}}$ (Passing Certified; Next Module Unlocked).
        - $\text{Accuracy} \ge 95.0\%$ **AND** $\text{Net WPM} < \text{Target WPM} \implies \mathbf{1\text{ Star}}$ (High Accuracy, Speed Deficit; Next Module Locked).
-       - $90.0\% \le \text{Accuracy} < 95.0\%$ **AND** Any WPM $\implies \mathbf{1\text{ Star}}$ (Lesson Completed, Module Mastery Failed; Next Module Locked).
+       - $90.0\% \le \text{Accuracy} < 95.0\%$ **AND** Any WPM $\implies \mathbf{1\text{ Star}}$ (`INCOMPLETE*` — Attempt Logged, `is_completed = false`, Module Mastery Failed; Next Module Locked).
        - $\text{Accuracy} < 90.0\%$ **AND** Any WPM $\implies \mathbf{0\text{ Stars}}$ (Incomplete / Fail; Next Module Locked).
   2. **Dominance Hierarchy Enforced:**
      - **Accuracy Dominates Speed:** High speed cannot compensate for low accuracy. Achieving 80 WPM with $89.9\%$ accuracy yields **0 Stars**.

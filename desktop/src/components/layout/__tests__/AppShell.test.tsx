@@ -3,6 +3,20 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { AppShell } from "../AppShell";
 import { ThemeProvider } from "../../../app/providers/ThemeProvider";
+import type { BackendHealthState } from "../../../hooks/useBackendHealth";
+
+const mockRetry = vi.fn();
+let mockHealthState: BackendHealthState = {
+  state: "Online",
+  port: 51234,
+  error: null,
+  lastChecked: null,
+  retry: mockRetry,
+};
+
+vi.mock("../../../hooks/useBackendHealth", () => ({
+  useBackendHealth: () => mockHealthState,
+}));
 
 // Mock Tauri window API
 vi.mock("../../../lib/window", () => ({
@@ -17,6 +31,13 @@ describe("Desktop AppShell Component (Phase 1)", () => {
   beforeEach(() => {
     localStorage.clear();
     vi.clearAllMocks();
+    mockHealthState = {
+      state: "Online",
+      port: 51234,
+      error: null,
+      lastChecked: null,
+      retry: mockRetry,
+    };
   });
 
   const renderShell = (initialRoute = "/") => {
@@ -77,12 +98,34 @@ describe("Desktop AppShell Component (Phase 1)", () => {
     expect(screen.getByRole("button", { name: /expand sidebar/i })).toBeInTheDocument();
   });
 
-  it("renders the persistent Bottom Status Bar", () => {
+  it("renders the persistent Bottom Status Bar with Local API status for Online state", () => {
     renderShell();
 
     expect(screen.getByText("Typing Trainer Desktop Shell (Phase 1)")).toBeInTheDocument();
-    expect(screen.getByText("SQLite: Ready")).toBeInTheDocument();
+    expect(screen.getByText("Local API: Ready")).toBeInTheDocument();
+    expect(screen.queryByText("SQLite: Ready")).not.toBeInTheDocument();
     expect(screen.getByText("0ms Latency")).toBeInTheDocument();
+  });
+
+  it.each([
+    { state: "Online" as const, port: 51234, error: null, expectedLabel: "Local API: Ready" },
+    { state: "Starting" as const, port: null, error: null, expectedLabel: "Local API: Checking" },
+    { state: "Reconnecting" as const, port: 51234, error: null, expectedLabel: "Local API: Checking" },
+    { state: "Offline" as const, port: null, error: "Connection refused", expectedLabel: "Local API: Offline" },
+    { state: "Error" as const, port: null, error: "Unexpected status", expectedLabel: "Local API: Offline" },
+  ])("maps backend state $state to StatusBar indicator $expectedLabel", ({ state, port, error, expectedLabel }) => {
+    mockHealthState = {
+      state,
+      port,
+      error,
+      lastChecked: null,
+      retry: mockRetry,
+    };
+
+    renderShell();
+
+    expect(screen.getByText(expectedLabel)).toBeInTheDocument();
+    expect(screen.queryByText("SQLite: Ready")).not.toBeInTheDocument();
   });
 
   it("opens the Command Palette when the titlebar search button is clicked", () => {

@@ -19,6 +19,7 @@ public class CorsConfig {
                 "http://localhost:1420",
                 "http://127.0.0.1:1420",
                 "tauri://localhost",
+                "http://tauri.localhost",
                 "https://tauri.localhost"
         ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
@@ -27,6 +28,7 @@ public class CorsConfig {
                 "Accept",
                 "Origin",
                 "X-Request-Token",
+                "X-Timezone",
                 "X-Requested-With",
                 "Authorization"
         ));

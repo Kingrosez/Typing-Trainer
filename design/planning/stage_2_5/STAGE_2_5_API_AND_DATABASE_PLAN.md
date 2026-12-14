@@ -17,7 +17,7 @@ To ensure zero ambiguity during implementation, backend and database tasks are a
 
 | Backend Responsibility | Target API Path / DB Artifact | Implementation Sub-Stage Owner | Scope Description |
 |---|---|:---:|---|
-| **V3 Database Migration** | `V3__create_practice_arenas_schema.sql` | **Stage 2.5.1** | Creates `learning_progress`, `developer_snippets`, and `developer_snippet_stats`. Leaves `key_telemetry` untouched. Seeds initial curated snippets. |
+| **V3 Database Migration** | `V3__create_practice_arenas_schema.sql` *(Superseded by `V3__create_learning_mode_schema.sql` + `V4__add_session_audit_and_fingerprint.sql`)* | **Stage 2.5.1 / 2.5.3** | Historical draft combining `learning_progress`, `developer_snippets`, and `developer_snippet_stats`. Superseded per **`PO-253-01` Option A** by learning-only `V3__create_learning_mode_schema.sql` (`learning_progress`, `lesson_attempts`) + classpath `lessons-v1.json` (`PO-253-06`), followed by `REV-01` `V4__add_session_audit_and_fingerprint.sql`. Developer tables remain deferred to Stage 2.5.4 / Phase 7. |
 | **Session Submission & Telemetry Ingestion** | `POST /api/v1/sessions` | **Stage 2.5.1** | Updates `TypingSessionSubmissionRequest` to accept `List<KeyTelemetryDto>`. Extends `TypingSessionService.submitSession` to batch-persist `KeyTelemetryEntity` rows atomically. |
 | **Learning Progress Endpoints** | `GET /api/v1/learning/progress` | **Stage 2.5.3** | Implements `LearningController` and `LearningService` to retrieve 32-lesson user progress, cumulative stars, and unlock states. |
 | **Lesson Completion & Star Persistence** | `POST /api/v1/learning/lessons/{id}/complete` | **Stage 2.5.3** | Evaluates 1-star (90%), 2-star (95%), 3-star (98%) criteria, upserts `learning_progress`, awards XP, and unlocks next lesson. |
@@ -51,7 +51,10 @@ Entity [`KeyTelemetryEntity.java`](../../../backend/src/main/java/com/typingtrai
 
 **Architectural Invariant:**
 - **Flyway V3 MUST NOT attempt to create or alter `key_telemetry`.**
-- V3 only creates the new tables `learning_progress`, `developer_snippets`, and `developer_snippet_stats`.
+> [!NOTE]
+> **Historical Draft Superseded (`PO-253-01` Option A & `REV-01`):** The SQL draft below (`V3__create_practice_arenas_schema.sql`) was superseded during Stage 2.5.3 Step 1 by learning-only `backend/src/main/resources/db/migration/V3__create_learning_mode_schema.sql` (`learning_progress`, `lesson_attempts`) and `REV-01` `backend/src/main/resources/db/migration/V4__add_session_audit_and_fingerprint.sql`. Developer Mode snippet tables remain unimplemented/deferred.
+
+- Historical Stage 2.5.1 draft note: V3 only creates the new tables `learning_progress`, `developer_snippets`, and `developer_snippet_stats`.
 
 ---
 

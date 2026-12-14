@@ -1,6 +1,7 @@
 import React from "react";
 import type { PersonalBestsDto } from "@/services/api/dashboardTypes";
-import { Zap, Trophy, Code2, Timer, Sparkles } from "lucide-react";
+import { Zap, Trophy, Code2, Timer } from "lucide-react";
+import { Stylized3DEmblem, VisualAssetBoundary } from "@/components/visuals";
 
 interface PersonalBestShowcaseProps {
   personalBests: PersonalBestsDto;
@@ -87,7 +88,13 @@ export const PersonalBestShowcase: React.FC<PersonalBestShowcaseProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
         <div className="flex items-center gap-2">
-          <Trophy className="w-4 h-4 text-amber-500 shrink-0" />
+          <VisualAssetBoundary assetName="Trophy Emblem" fallbackContent={null}>
+            <Stylized3DEmblem
+              variant="trophy-gold"
+              size={22}
+              unlocked={!allRecordsNull}
+            />
+          </VisualAssetBoundary>
           <h3 className="text-base font-bold text-foreground font-sans tracking-tight">
             Personal Best Showcase
           </h3>
@@ -99,8 +106,14 @@ export const PersonalBestShowcase: React.FC<PersonalBestShowcaseProps> = ({
 
       {allRecordsNull ? (
         <div className="flex flex-col items-center justify-center flex-1 py-4 text-center">
-          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground/60 mb-2">
-            <Sparkles className="w-5 h-5 text-amber-500/50" />
+          <div className="mb-2">
+            <VisualAssetBoundary assetName="Benchmark Trophy Showcase" fallbackContent={null}>
+              <Stylized3DEmblem
+                variant="trophy-platinum"
+                size={44}
+                unlocked={false}
+              />
+            </VisualAssetBoundary>
           </div>
           <p className="text-xs font-semibold text-foreground">No Verified Benchmarks Yet</p>
           <p className="text-[11px] text-muted-foreground max-w-xs mt-0.5">

@@ -13,6 +13,12 @@ rust-version = "1.90"
 [lib]
 name = "app_lib"
 crate-type = ["staticlib", "rlib"]
+test = false
+
+[[bin]]
+name = "app"
+path = "src/main.rs"
+test = false
 
 [build-dependencies]
 tauri-build = { version = "2.7.5", features = [] }

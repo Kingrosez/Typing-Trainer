@@ -99,7 +99,7 @@ The Primary Navigation is permanently accessible on the left edge of the desktop
 |---|---|---|---|
 | **Overview** | **Dashboard** | `/dashboard` | Daily launchpad, streak status, quick action, personal bests. |
 | **Practice Arenas** | **Typing Test** | `/test` | Standard timed and word-count speed runs. |
-| | **Learning Mode** | `/learning` | Structured, progressive touch-typing curriculum. |
+| | **Learning Mode** | `/learning-mode` | Structured, progressive touch-typing curriculum. |
 | | **Skill Drills** | `/drills` | Targeted exercises: weak keys, n-grams, vocabulary. |
 | | **Developer Mode** | `/developer` | Realistic programming syntax & terminal drills. |
 | | **Typing Games** | `/games` | High-tempo arcade challenges for reactive speed. |

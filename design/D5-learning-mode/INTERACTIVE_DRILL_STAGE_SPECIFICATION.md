@@ -1,6 +1,6 @@
 # INTERACTIVE DRILL STAGE SPECIFICATION (SCR-303)
 **Typing Trainer — Windows Desktop Application**
-*Screen ID: SCR-303 | Route: /learning/lesson/:id/drill | Target Resolution: 1440 × 900*
+*Screen ID: SCR-303 | Route: /learning-mode/lesson/:id/drill | Target Resolution: 1440 × 900*
 *Document Version: 1.1.0 | Stage: D5 Learning Mode Design (PO-253-02 Reconciled 2026-11-30)*
 *Date: 2026-11-17 (Reconciled 2026-11-30) | Status: AUTHORITATIVE SPEC (`PO-253-02: APPROVED FOR DESIGN AND TECHNICAL PLANNING`)*
 

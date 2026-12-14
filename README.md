@@ -2,7 +2,7 @@
 
 An offline-first Windows desktop application for improving typing speed, accuracy, and consistency through structured lessons, timed tests, coding practice, games, and deterministic performance analytics.
 
-> **Status:** Active Implementation — Phase 3 (Dashboard Integration Complete). Desktop shell, Spring Boot backend process supervision, SQLite persistence, and Dashboard widgets W-01 through W-10 are fully implemented and verified.
+> **Status:** Software, 3D Models (Keyboard, Hands, Trophy), Automated Tests, E2E & Windows `.msi` Installer Build Complete (Pending Clean-VM Install/Uninstall Lifecycle, Code Signing & Physical Hardware Keyboard Gates). Tauri 2 + Rust shell (single-instance mutex, JobObject supervision, `%LOCALAPPDATA%` JSON outbox, `jlink` Java 21 runtime + WiX v3.14 `.msi` bundle), Spring Boot 3 / SQLite / Flyway `V1–V5`, React 19 UI across all 9 routes, imperative Three.js + 3 local Blender 5.3.0 `.glb` assets (with 2D SVG fallbacks), and Playwright E2E are verified.
 
 ## Product goals
 
@@ -30,12 +30,14 @@ Beginners, students, touch-typing learners, professionals, and developers seekin
 - **W-09 Personal Best Showcase:** 4-card verified benchmark grid (15s Speed Sprint, featured gold 60s Official Benchmark, Dev Studio, Longest Session) displaying verified winning session accuracy and timestamps.
 - **W-10 Recent Practice Sessions Table:** Semantic accessible table rendering practice mode badges, duration, net/gross speed, tiered accuracy, XP credit, and authoritative benchmark status with zero-redundancy initial mounting and on-demand pagination.
 
-### 2. Practice Arenas
-- **Typing Test Arena:** Standard benchmarks (15s, 30s, 60s, custom text) with live accuracy and WPM graphs.
-- **Learning Mode:** Finger-by-finger curriculum advancing from home-row upwards.
-- **Skill Drills:** Targeted bigram, pinky isolation, and punctuation drills.
-- **Developer Mode:** Programming syntax practice across TypeScript, Rust, Java, and Bash snippets.
-- **Typing Games:** Arcade gamified practice arenas (Meteor Descent, Ghost Typist).
+### 2. Practice Arenas & Modules
+- **Typing Test Arena:** Standard benchmarks (15s, 30s, 60s, 120s, words, quotes, code, custom text), ghost pace car HUD, Zen focus mode, Web Audio mechanical key click synthesizer, live 3D GLB/2D SVG keyboard & Ghost Glass hands, and T1 modal/reload safety.
+- **Learning Mode:** 4 modules × 8 lessons (32 structured lessons with `CUR-03 Bundle 1` 60-key matrix, `CUR-02 Alt A` independent L/R thumbs, Module 4 5-stage progressive chord drills, anatomical 3D hand posture guidance + Animate Strike, and deterministic star/XP progression).
+- **Skill Drills:** 6 bundled category/weak-key drills plus custom UTF-8 drill creation, management, and execution persisted in SQLite (`V5`).
+- **Developer Mode:** Language-syntax tracks (TypeScript, Rust, Java, Python, SQL, PowerShell) plus custom snippet creation persisted in SQLite (`V5`).
+- **Typing Games:** Playable Meteor Descent, Ghost Typist, and Word Cascade arcade modes with persisted SQLite high scores (`V5`).
+- **Analytics & Achievements:** Historical WPM/accuracy trends, CSV export, weak-key metrics, deterministic recommendations, 12 backend-evaluated milestones, and an interactive metallic **3D Mastery Trophy** (`trophy_mastery.glb`, 6 tier palettes, `IdleRotate` & `CelebrateBounce` glTF animation clips) shared across Achievements, Lesson Results (`SCR-304`), and Typing Games.
+- **Settings & Offline Resilience:** Local profile display name, appearance themes (`Midnight Slate` / `Daylight Studio`), renderer selector (`auto` / `3d` / `2d`), daily practice goal, SQLite `VACUUM INTO` rotating backups, and `CL-04 Option 2` JSON outbox recovery.
 
 ## Approved Technology Stack
 
@@ -48,7 +50,7 @@ Beginners, students, touch-typing learners, professionals, and developers seekin
 | UI components | shadcn/ui + Lucide Icons | Accessible, keyboard-navigable component foundation |
 | Frontend state | Zustand | Centralized state management for app shell, navigation, and audio |
 | Backend | Spring Boot 3, Java 21 | Business services, level progression curves, analytics, and session logic |
-| Persistence | SQLite 3 | Offline single-user local database stored in `%LOCALAPPDATA%\TypingTrainer` |
+| Persistence | SQLite 3 | Offline single-user local database (`%LOCALAPPDATA%\TypingTrainer\data\typing-trainer.db`, with safe non-destructive copy-if-absent migration from legacy `%APPDATA%` Roaming DB) |
 | Migrations | Flyway | Versioned database schema evolution |
 | Charts | Recharts | SVG telemetry and trend visualizations |
 | Build Tooling | Vite + Maven Wrapper | Fast frontend asset bundling and deterministic backend builds |
@@ -77,7 +79,7 @@ Beginners, students, touch-typing learners, professionals, and developers seekin
 ## Non-Functional Requirements
 
 - **Offline-First:** All data stored locally in SQLite; zero cloud network dependencies.
-- **Local Process Supervision:** Tauri spawns and manages Spring Boot over loopback `127.0.0.1` with per-launch `X-TypingTrainer-Request-Token`.
+- **Local Process Supervision:** Tauri spawns and manages Spring Boot over loopback `127.0.0.1` with per-launch `X-Request-Token`.
 - **Low Overhead:** Low CPU and memory footprint with single Hikari write connection.
 - **Accessibility:** Full keyboard accelerator support and high contrast dark/light themes.
 

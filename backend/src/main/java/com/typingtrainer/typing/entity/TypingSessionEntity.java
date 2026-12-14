@@ -55,6 +55,24 @@ public class TypingSessionEntity {
     @Column(name = "xp_earned", nullable = false)
     private int xpEarned = 0;
 
+    @Column(name = "corpus_type")
+    private String corpusType;
+
+    @Column(name = "pause_count")
+    private Integer pauseCount;
+
+    @Column(name = "cumulative_pause_seconds")
+    private Double cumulativePauseSeconds;
+
+    @Column(name = "telemetry_overflow")
+    private Boolean telemetryOverflow;
+
+    @Column(name = "payload_fingerprint", length = 64, columnDefinition = "TEXT")
+    private String payloadFingerprint;
+
+    @Column(name = "payload_fingerprint_version")
+    private Integer payloadFingerprintVersion;
+
     protected TypingSessionEntity() {
         // JPA
     }
@@ -71,6 +89,18 @@ public class TypingSessionEntity {
                                 double durationSeconds, String passage, Instant completedAt,
                                 String sessionMode, int testDurationTarget, boolean officialBenchmark,
                                 int xpEarned) {
+        this(id, grossWpm, netWpm, accuracy, totalErrors, rawCharacters, correctCharacters,
+                durationSeconds, passage, completedAt, sessionMode, testDurationTarget,
+                officialBenchmark, xpEarned, null, null, null, null, null, null);
+    }
+
+    public TypingSessionEntity(UUID id, double grossWpm, double netWpm, double accuracy,
+                                int totalErrors, int rawCharacters, int correctCharacters,
+                                double durationSeconds, String passage, Instant completedAt,
+                                String sessionMode, int testDurationTarget, boolean officialBenchmark,
+                                int xpEarned, String corpusType, Integer pauseCount,
+                                Double cumulativePauseSeconds, Boolean telemetryOverflow,
+                                String payloadFingerprint, Integer payloadFingerprintVersion) {
         this.id = id;
         this.grossWpm = grossWpm;
         this.netWpm = netWpm;
@@ -85,6 +115,12 @@ public class TypingSessionEntity {
         this.testDurationTarget = testDurationTarget > 0 ? testDurationTarget : 60;
         this.officialBenchmark = officialBenchmark;
         this.xpEarned = xpEarned;
+        this.corpusType = corpusType;
+        this.pauseCount = pauseCount;
+        this.cumulativePauseSeconds = cumulativePauseSeconds;
+        this.telemetryOverflow = telemetryOverflow;
+        this.payloadFingerprint = payloadFingerprint;
+        this.payloadFingerprintVersion = payloadFingerprintVersion;
     }
 
     public UUID getId() { return id; }
@@ -101,4 +137,10 @@ public class TypingSessionEntity {
     public int getTestDurationTarget() { return testDurationTarget; }
     public boolean isOfficialBenchmark() { return officialBenchmark; }
     public int getXpEarned() { return xpEarned; }
+    public String getCorpusType() { return corpusType; }
+    public Integer getPauseCount() { return pauseCount; }
+    public Double getCumulativePauseSeconds() { return cumulativePauseSeconds; }
+    public Boolean getTelemetryOverflow() { return telemetryOverflow; }
+    public String getPayloadFingerprint() { return payloadFingerprint; }
+    public Integer getPayloadFingerprintVersion() { return payloadFingerprintVersion; }
 }

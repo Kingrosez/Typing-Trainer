@@ -1,6 +1,6 @@
 # MODULE MASTERY ASSESSMENT SPECIFICATION (SCR-304)
 **Typing Trainer — Windows Desktop Application**
-*Screen ID: SCR-304 | Route: /learning/module/:id/mastery | Target Resolution: 1440 × 900*
+*Screen ID: SCR-304 | Route: /learning-mode/module/:id/mastery | Target Resolution: 1440 × 900*
 *Document Version: 1.1.0 | Stage: D5 Learning Mode Design (PO-253-02 Reconciled 2026-11-30)*
 *Date: 2026-11-17 (Reconciled 2026-11-30) | Status: AUTHORITATIVE SPEC (`PO-253-02: APPROVED FOR DESIGN AND TECHNICAL PLANNING`)*
 
@@ -24,11 +24,11 @@ To ensure students do not develop sloppy habits or progress prematurely:
 - **Certification Stars Awarded:**
   - `⭐⭐⭐` (3 Stars): $\ge 98.0\%$ Accuracy and speed threshold met (Flawless mastery; unlocks next module; $+15\text{ XP}$ bonus).
   - `⭐⭐☆` (2 Stars): $95.0\% - 97.9\%$ Accuracy and speed threshold met (Proficient pass; **unlocks next module**; $+150\text{ XP}$ module bonus).
-  - `⭐☆☆` (1 Star): $90.0\% - 94.9\%$ Accuracy (Passing for individual lesson score, but **STRICTLY INSUFFICIENT for module capstone unlock**; next module remains locked; retake required).
+  - `⭐☆☆` (1 Star): $90.0\% - 94.9\%$ Accuracy, or $95.0\% - 97.9\%$ Accuracy below $WPM_{target}$ (`M4-PO-06`: **STRICTLY INSUFFICIENT for Capstone pass/completion (`is_completed = false`) and module unlock**; next module remains locked; retake required).
   - `☆☆☆` (0 Stars): $< 90.0\%$ Accuracy (Incomplete; retake required).
 
 > [!IMPORTANT]
-> **Strict Separation of Lesson Completion vs. Module Mastery:** Earning 1 Star on a Capstone Assessment records the attempt in `lesson_attempts` and marks the lesson completed, but **DOES NOT grant Module Mastery** and **CANNOT unlock the next module**. Next-module unlocking strictly mandates $\ge 2\text{ Stars}$ ($\ge 95.0\%$ Accuracy AND Speed $\ge WPM_{target}$).
+> **Strict Capstone `>= 2★` Mastery Gate (`M4-PO-06` Resolved):** Standard lessons pass and mark `is_completed = true` at $\ge 1\text{ Star}$, whereas Capstone Assessments (Lessons 08, 16, 24, 32) require **$\ge 2\text{ Stars}$ ($\ge 95.0\%$ Accuracy AND Speed $\ge WPM_{target}$)** for completion and mastery. Earning 1 Star on a Capstone Assessment logs the attempt in `lesson_attempts`, **keeps `learning_progress.is_completed = false` (`isPassed = false`, `capstonePassed = false`)**, and **CANNOT unlock the next module**.
 
 ---
 

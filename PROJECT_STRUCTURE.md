@@ -63,7 +63,7 @@ typing-trainer/
 +-- LICENSE
 ```
 
-The root `README.md` is the project entry point. The detailed documents live in `docs/`. Keep one canonical copy of each document to avoid version drift.
+The root `README.md` is the project entry point. Active canonical architecture, stack, database, API, security, setup, and contribution specifications (`ARCHITECTURE.md`, `TECH_STACK.md`, `DATABASE.md`, `API_CONTRACT.md`, `SECURITY.md`, `SETUP.md`, `CONTRIBUTING.md`) reside at repository root (whereas `docs/DATABASE.md` is retained as a deprecated historical copy and `docs/governance/` stores governance decision records). Active 3D runtime modules and source `.blend` assets reside under `desktop/src/components/visuals/3d/`, `desktop/public/models/`, and `desktop/assets-src/`. Keep one canonical copy of each active document to avoid version drift.
 
 ## 3. Desktop frontend structure
 

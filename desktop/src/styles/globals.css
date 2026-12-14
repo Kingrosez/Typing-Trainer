@@ -54,6 +54,30 @@
   --input: #E2E8F0;
   --ring: #2563EB;
   --radius: 0.5rem;
+
+  /* 3D Pastel Mechanical Keyboard Tokens (Daylight Studio) */
+  --kb-chassis-top: #F1F5F9;
+  --kb-chassis-bottom: #E2E8F0;
+  --kb-chassis-border: #CBD5E1;
+  --kb-plate-bg: #E2E8F0;
+  --kb-key-text: #0F172A;
+  --kb-key-subtext: #475569;
+  --kb-key-highlight: rgba(255, 255, 255, 0.88);
+  --kb-pinky-top: #F3EFFE;
+  --kb-pinky-side: #C4B5FD;
+  --kb-pinky-border: #A78BFA;
+  --kb-ring-top: #FFF1F3;
+  --kb-ring-side: #FDA4AF;
+  --kb-ring-border: #FB7185;
+  --kb-middle-top: #FEFCE8;
+  --kb-middle-side: #FDE047;
+  --kb-middle-border: #EAB308;
+  --kb-index-top: #ECFDF5;
+  --kb-index-side: #6EE7B7;
+  --kb-index-border: #34D399;
+  --kb-thumb-top: #F8FAFC;
+  --kb-thumb-side: #CBD5E1;
+  --kb-thumb-border: #94A3B8;
 }
 
 .dark {
@@ -77,6 +101,30 @@
   --border: #1E293B;
   --input: #1E293B;
   --ring: #3B82F6;
+
+  /* 3D Pastel Mechanical Keyboard Tokens (Midnight Slate) */
+  --kb-chassis-top: #131B2E;
+  --kb-chassis-bottom: #090D16;
+  --kb-chassis-border: #2E3D59;
+  --kb-plate-bg: #070B14;
+  --kb-key-text: #E5F0FF;
+  --kb-key-subtext: #94A3B8;
+  --kb-key-highlight: rgba(255, 255, 255, 0.14);
+  --kb-pinky-top: #2B244B;
+  --kb-pinky-side: #1A1533;
+  --kb-pinky-border: #C4B5FD;
+  --kb-ring-top: #3E2231;
+  --kb-ring-side: #28141E;
+  --kb-ring-border: #FECDD3;
+  --kb-middle-top: #38301B;
+  --kb-middle-side: #241E0E;
+  --kb-middle-border: #FEF08A;
+  --kb-index-top: #183630;
+  --kb-index-side: #0F231F;
+  --kb-index-border: #A7F3D0;
+  --kb-thumb-top: #202B3D;
+  --kb-thumb-side: #131B29;
+  --kb-thumb-border: #E2E8F0;
 }
 
 @layer base {

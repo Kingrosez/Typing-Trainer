@@ -291,6 +291,9 @@ CREATE TABLE user_reward_ledger (
 2. **Duplicate Submission Protection:** If a client retries submitting an already processed `attempt_id`, the SQLite unique constraint rejects the write; the service returns HTTP 200 with `duplicate: true`, returning the existing record with 0 additional XP.
 3. **Crash Recovery Guarantee:** In-flight keystrokes live in-memory. If an OS crash occurs mid-drill, uncommitted strokes are discarded. If a completed payload cannot reach SQLite due to a temporary OS file lock (`SQLITE_BUSY`), it is stored in the webview's **IndexedDB offline queue** and flushed automatically on the next launch.
 
+> [!NOTE]
+> **Runtime Contract & Outbox Reconciliation Note (`API_CONTRACT.md §10.2` & `CL-04 Option 2`):** The implemented Learning completion endpoint identifies requests via `sessionId` and returns `200 OK` with `idempotentReplay: true` (rather than `duplicate: true` / `attempt_id`). Additionally, the IndexedDB offline queue description above is superseded by approved decision **`CL-04 Option 2`** (Rust-managed AppData JSON outbox), whose implementation (`GAP-08`) remains deferred and **not yet authorized** pending `PO-PATH-APPDATA` resolution.
+
 ---
 
 ## 7. Verification Status Taxonomy
@@ -301,5 +304,5 @@ To maintain strict governance between design specifications and actual desktop r
 |---|---|---|---|
 | **Design Specification** | 32-lesson curriculum roadmap, UI cards, lesson briefings, 5 exercise stages, mastery scorecards, and gating policies. | **VERIFIED** | Antigravity Design Phase (Approved) |
 | **Mathematical Calculation** | Base XP formula, D3 accuracy multipliers, additive milestone bonuses, rounding order, and 5 worked examples. | **VERIFIED** | Antigravity Design Phase (Approved) |
-| **Runtime Implementation Behavior** | SQLite ACID transaction locking, IndexedDB offline retry sync, and Tauri/Rust IPC bridge performance. | **AWAITING CLAUDE CODE IMPLEMENTATION & TESTING** | Implementation Phase (Claude Code) |
+| **Runtime Implementation Behavior** | SQLite ACID transaction locking, offline outbox retry sync *(superseded from IndexedDB to `CL-04 Option 2` Rust AppData JSON outbox, not yet authorized)*, and Tauri/Rust IPC bridge performance. | **AWAITING IMPLEMENTATION & VERIFICATION** | Implementation Phase |
 

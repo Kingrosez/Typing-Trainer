@@ -1,6 +1,6 @@
 # LESSON BRIEFING SPECIFICATION (SCR-302)
 **Typing Trainer — Windows Desktop Application**
-*Screen ID: SCR-302 | Route: /learning/lesson/:id | Target Resolution: 1440 × 900*
+*Screen ID: SCR-302 | Route: /learning-mode/lesson/:id | Target Resolution: 1440 × 900*
 *Document Version: 1.2.0 | Stage: D5 Reconciled per PO-253-02 (`2026-11-30`)*
 *Date: 2026-11-17 (Reconciled 2026-11-30) | Status: AUTHORITATIVE SPEC (`PO-253-02: APPROVED FOR DESIGN AND TECHNICAL PLANNING`)*
 
@@ -68,7 +68,10 @@
 ## 3. Left Column: SVG Anatomical Hand Rig, Side-Profile Posture & Keyboard Visualization
 
 - **Dimensions:** Width `540px`, Height `420px`, Background `#131B2E` (Dark Midnight Slate) / `#FFFFFF` (Light Daylight Studio), Border 1px `#1E293B` / `#E2E8F0`, Corner radius `12px`.
-- **Technical Planning Direction (`PO-253-02` Option A):** Implemented via native React + semantic multi-layer SVG hand anatomy synchronized with 65% keyboard coordinates and reach vectors (no Three.js, React Three Fiber, Rive/Lottie, or raster sprite sheets).
+> [!NOTE]
+> **Narrow `PO-253-02` 3D Supersession (`2026-12-08`):** While the `2026-11-30` planning record preferred SVG-only (`Option A`), the Product Owner subsequently approved an imperative `Three.js` + local Blender `.glb` 3D runtime (`desktop/src/components/visuals/3d/`) retaining D2 2D SVG (`AnatomicalHandGuide` / `PastelMechanicalKeyboard`) as automatic fallback and preserving `CUR-03 Bundle 1` (`60`-key compact matrix), `CUR-02 Alt A` (independent `L-Thumb`/`R-Thumb`), and `PO-253-02-D01`–`D06`.
+
+- **Technical Planning Direction (`PO-253-02` Option A — Historical Baseline):** Implemented via native React + semantic multi-layer SVG hand anatomy synchronized with 65% keyboard coordinates and reach vectors (no Three.js, React Three Fiber, Rive/Lottie, or raster sprite sheets).
 - **Anatomy & Visual Execution:**
 
 ```

@@ -1,10 +1,22 @@
 import { useTheme } from "../../app/providers/ThemeProvider";
-import { useBackendHealth } from "../../hooks/useBackendHealth";
+import {
+  useOptionalBackendHealth,
+  type BackendHealthState,
+} from "../../hooks/backendHealthContext";
 import { Database, ShieldCheck, Zap, Activity } from "lucide-react";
+
+const FALLBACK_OFFLINE_HEALTH: BackendHealthState = {
+  state: "Offline",
+  port: null,
+  error: "Backend health context is unavailable",
+  lastChecked: null,
+  retry: () => {},
+};
 
 export function StatusBar() {
   const { theme } = useTheme();
-  const { state: backendState, port, error: backendError } = useBackendHealth();
+  const { state: backendState, port, error: backendError } =
+    useOptionalBackendHealth() ?? FALLBACK_OFFLINE_HEALTH;
 
   const getStatusColor = () => {
     switch (backendState) {
@@ -19,6 +31,40 @@ export function StatusBar() {
         return "text-rose-500";
     }
   };
+
+  const getLocalApiStatus = () => {
+    switch (backendState) {
+      case "Online":
+        return {
+          label: "Local API: Ready",
+          textClass: "text-emerald-600 dark:text-emerald-400",
+          iconClass: "text-emerald-500",
+          title:
+            "Local backend API is online (HTTP health check UP; SQLite availability is not separately probed)",
+        };
+      case "Starting":
+      case "Reconnecting":
+        return {
+          label: "Local API: Checking",
+          textClass: "text-amber-600 dark:text-amber-400",
+          iconClass: "text-amber-500",
+          title: "Checking local backend API availability",
+        };
+      case "Offline":
+      case "Error":
+      default:
+        return {
+          label: "Local API: Offline",
+          textClass: "text-rose-600 dark:text-rose-400",
+          iconClass: "text-rose-500",
+          title: backendError
+            ? `Local backend API offline: ${backendError}`
+            : "Local backend API is offline",
+        };
+    }
+  };
+
+  const localApiStatus = getLocalApiStatus();
 
   return (
     <footer
@@ -84,13 +130,13 @@ export function StatusBar() {
 
         <span className="text-border">•</span>
 
-        {/* Local Persistence Status */}
+        {/* Local API Readiness Status (Option A: Backend HTTP status without SQLite probe claim) */}
         <div
-          className="flex items-center space-x-1 text-emerald-600 dark:text-emerald-400"
-          title="Local SQLite database ready in offline mode"
+          className={`flex items-center space-x-1 ${localApiStatus.textClass}`}
+          title={localApiStatus.title}
         >
-          <Database className="w-3 h-3 text-emerald-500" />
-          <span className="hidden sm:inline">SQLite: Ready</span>
+          <Database className={`w-3 h-3 ${localApiStatus.iconClass}`} />
+          <span className="hidden sm:inline">{localApiStatus.label}</span>
         </div>
 
         <span className="text-border">•</span>
